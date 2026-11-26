@@ -2,7 +2,7 @@
 
 CodeGuard AI is building **CodeGuard-Gemma**, a Gemma model for context-aware defensive review of TypeScript, Node.js, and NestJS code. The research hypothesis is that targeted SFT can improve grounded findings and reduce false positives by teaching the model to use surrounding controls and abstain when evidence is missing. **CodeGuard-Gemma has not been trained.**
 
-Phase 1.1 adds a code-grounded synthetic pilot, strict evidence-span scoring, artifact integrity checks, and a local human-review worksheet. All labels remain pending. CodeGuard-Bench will compare the tuned model against an original Gemma model with a strong development-selected prompt. The intended training path remains Halo BF16 attention-only LoRA on `google/gemma-4-26B-A4B-it` with a frozen base, router, and experts. [Official competition terms](https://whitecircle.com/halo/competition/terms)
+Phase 1.1 adds a code-grounded synthetic pilot, strict evidence-span scoring, artifact integrity checks, and a local human-review worksheet. Pilot v0.2.1 has 21 approved and 141 pending records. CodeGuard-Bench will compare the tuned model against an original Gemma model with a strong development-selected prompt. The intended training path remains Halo BF16 attention-only LoRA on `google/gemma-4-26B-A4B-it` with a frozen base, router, and experts. [Latest pilot review](reports/pilot-v0.2-human-review.md) · [Official competition terms](https://whitecircle.com/halo/competition/terms)
 
 ## Run locally
 

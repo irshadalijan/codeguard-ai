@@ -2,6 +2,8 @@
 
 One case per UTF-8 JSONL line. Models reject unknown fields, wrong JSON types, duplicate object keys and contradictory response states. `codeguard validate` reports line numbers and issue types. The historical [v0.1 pilot](../datasets/fixtures/pilot-v0.1.jsonl) and the code-grounded [v0.2 pilot](../datasets/fixtures/pilot-v0.2.jsonl) share the same wire schema. See the [fixture standards](fixture-engineering-guidelines.md).
 
+The [v0.2.1 review snapshot](../datasets/fixtures/pilot-v0.2.1.jsonl) uses the same schema and IDs as v0.2 and records the first two rounds of human review. Use one revision per run. The [review report](../reports/pilot-v0.2-human-review.md) records both dataset digests.
+
 | Field | Contract |
 | --- | --- |
 | `id`, `fixture_family_id`, `source_project_id` | Stable lowercase identifiers. Use opaque record IDs so prediction requests cannot infer the expected outcome from the ID. A family groups related fixtures. A project groups examples sharing source origin. |
