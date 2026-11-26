@@ -1,0 +1,9 @@
+{
+  "base_model_id": "google/gemma-4-26B-A4B-it",
+  "base_model_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "tokenizer_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "halo_revision": "9f32a5f707f0580d5fa0ced4182c52706e817c9f",
+  "seed": 3407,
+  "dev_fraction": 0.2,
+  "near_duplicate_threshold": 0.82
+}

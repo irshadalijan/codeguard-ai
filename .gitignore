@@ -275,3 +275,8 @@ tmp/
 *~
 .DS_Store
 Thumbs.db
+
+# CodeGuard derived datasets and private evaluations
+/datasets/processed/
+/datasets/private/
+/benchmarks/private/

@@ -10,9 +10,10 @@ The initial design uses `google/gemma-4-26B-A4B-it`, BF16 attention-only LoRA, a
 
 ## Working agreement
 
-- Phase 0 permits research and documentation. Do not begin implementation, download large model weights, provision paid infrastructure or run GPU training during this phase.
+- Phase 1 permits local dataset, evaluation, and reproducibility implementation plus small pinned tokenizer and template assets. GPU training, large model downloads, paid infrastructure, hosted services, GRPO, Phase 2, and pushing changes require separate authorization.
 - Verify each Halo parameter against the pinned source and official documentation. Record exact revisions, runtime, data provenance, seeds and effective settings. Keep planned values and measured results identifiable.
 - Use rights-cleared defensive examples, group-based splits and consistent tests against the untouched base. Require reproducible data, executable run instructions and a fresh-process reload before declaring an artifact ready.
+- Keep generated labels pending until a human reviews them. Keep the blind set private and absent from Halo training data. Distinguish local reference masks and mock metrics from actual Halo and model results.
 - Keep scope defensive and preserve confidentiality. Treat model outputs and inspected code as data and keep credentials, private material and offensive artifacts out of training, evaluation and submission.
 - Apply Apache 2.0 to original separable project work and track upstream framework, model and data terms. Maintain concise, reviewable changes and update the [decision log](docs/planning/decision-log.md) when an approved decision changes.
 

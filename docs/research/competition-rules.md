@@ -1,6 +1,6 @@
 # Competition rules and submission requirements
 
-Verified on November 26, 2026 against White Circle’s public competition page, its terms dated November 20, 2026, and its linked event listing. [Competition page](https://whitecircle.com/halo/competition) · [Competition terms](https://whitecircle.com/halo/competition/terms.md) · [Official event listing](https://luma.com/ykoj0t48)
+Verified on November 26, 2026 against White Circle’s public competition page, its terms dated November 20, 2026, and its linked event listing. [Competition page](https://whitecircle.com/halo/competition) · [Competition terms](https://whitecircle.com/halo/competition/terms) · [Official event listing](https://luma.com/ykoj0t48)
 
 ## Confirmed public requirements
 
@@ -16,7 +16,7 @@ Verified on November 26, 2026 against White Circle’s public competition page, 
 | Publication | The final submission is public. Separable original code, configs and recipes use Apache 2.0. Halo derivatives use the Halo License. Third-party materials and trained model artifacts follow their source licenses. Entrants retain ownership and grant White Circle and the partner the rights in §6. |
 | Prize follow-up | Winners have 14 days from White Circle’s request to supply the required verification and payment materials, publish the winning submission and publish a short write-up. |
 
-[Organizer track list and timeline](https://whitecircle.com/halo/competition#tracks) · [Competition terms §§1–8](https://whitecircle.com/halo/competition/terms.md)
+[Organizer track list and timeline](https://whitecircle.com/halo/competition#tracks) · [Competition terms §§1–8](https://whitecircle.com/halo/competition/terms)
 
 The event listing gives December 10 at 17:00 UTC as the event end. The public competition page gives a submission date. Confirm the exact submission cutoff in the competition platform. CodeGuard AI’s proposed packaging milestone is December 9. [Official event listing](https://luma.com/ykoj0t48) · [Competition timeline](https://whitecircle.com/halo/competition#timeline)
 
@@ -27,7 +27,7 @@ The event listing gives December 10 at 17:00 UTC as the event end. The public co
 - Judging rubric, scoring metrics, compute limits, submission portal, hard cutoff and time zone, repository and model visibility, mandatory artifacts and their size limits, and whether a demo or write-up is required at submission.
 - How organizers obtain training data and the base checkpoint for a clean rerun, and whether preprocessing and artifact upload count toward limits.
 
-No separate Gemma technical rule sheet was linked in the public materials reviewed. Record the official answers and source in the [decision log](../planning/decision-log.md) when onboarding details are available. [Competition page](https://whitecircle.com/halo/competition) · [Terms §§2.4, 3 and 4](https://whitecircle.com/halo/competition/terms.md)
+No separate Gemma technical rule sheet was linked in the public materials reviewed. Record the official answers and source in the [decision log](../planning/decision-log.md) when onboarding details are available. [Competition page](https://whitecircle.com/halo/competition) · [Terms §§2.4, 3 and 4](https://whitecircle.com/halo/competition/terms)
 
 ## Proposed submission bundle
 

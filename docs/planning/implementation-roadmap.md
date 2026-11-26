@@ -1,10 +1,12 @@
 # Competition implementation roadmap
 
-Phase 0 ends with research and planning. The following work begins when the project owner starts implementation. Dates are proposed internal milestones, except the official November 30 application deadline and December 1–10 competition window. See the [competition rules](../research/competition-rules.md).
+Phase 0 research is complete. The project owner authorized Phase 1 local dataset and evaluation implementation. CodeGuard-Gemma remains untrained. Dates below are proposed milestones, except the official application deadline and competition window. See the [competition rules](../research/competition-rules.md).
+
+Phase 1 implements corpus validation, human review, preassigned splits, reference token checks and independent scoring. The [pilot](../../reports/pilot-dataset-report.md) remains pending human review. Phase 2 requires a separate decision. GPU fit, actual Halo collation, training and checkpoint reload stay outside Phase 1.
 
 | Milestone | Proposed timing | Exit criterion |
 | --- | --- | --- |
-| Local preparation | Before December 1, subject to track rules | Define the output contract, original or rights-cleared fixtures, group-level splits, deterministic evaluator and run manifest. Validate JSONL, token counts, template and expected masks with tokenizer assets. |
+| Local preparation | Phase 1 | Review the synthetic pilot, freeze the code and schema, and plan a separate private final set. Use the local tooling for JSONL, group-level splits, tokenizer, mask and evaluator verification. |
 | Onboarding and GPU smoke | December 1–2 | Confirm the rules, pins, GPU allocation and durable storage. Complete the short Halo run and artifact reload below. Move to an eligible dense variant if the 26B fit or remaining quota is poor. |
 | Baseline and SFT | December 2–5 | Score the untouched base with fixed prompts and decoding. Train one BF16 attention-LoRA run and compare on development data. Use a single-GPU dense recipe if the fallback was selected and validated. |
 | Selection and verification | December 6–8 | Freeze the best reproducible configuration, run the blind evaluation once per chosen comparison, export, reload and rehearse from a clean environment. Consider an expert-adapter or GRPO run only if a complete SFT candidate and enough verified quota already exist. |
@@ -64,5 +66,7 @@ Record the per-rank peak allocated and reserved VRAM, wall time, observed tokens
 ## First full experiment and evaluation
 
 Start with the same targets and learning rate. On the approved topology, begin with 2,048 tokens or the largest length justified by the measured token histogram and GPU headroom. Keep microbatch 1 and gradient checkpointing. On EP8, accumulation 2–4 gives an effective batch of 16–32 rows or packed blocks. As a starting point use one epoch, cosine decay and `warmup_steps: 0.03` in the inspected release, then compare checkpoint quality on the development set. Choose checkpoint cadence based on measured save time and quota. For a dense fallback, omit the MoE-only settings, keep the same defensive task and evaluation, and recalculate the effective batch for its layout. [Halo SFT batch and warmup rules](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/agent-docs/training-methods/sft.md) · [Google starting hyperparameters](https://gemma.ai/tuning/best-practices/)
+
+Use the preassigned `train` and `validation` DatasetDict with `test_size: null` and keep the blind data separate. Select the strong prompt and checkpoint on development only. Freeze the decisions before the A/B/C comparisons in [CodeGuard-Bench](../benchmark-methodology.md).
 
 Keep exact predictions and match criteria for base and adapter. Publish only measured results with data and run identifiers and relevant failure cases. Prioritize the model card, reproducible data and evaluation manifests, a working Halo entry point and a verified model artifact. Defer a hosted service, interactive UI, and multiple deployment backends until after submission.
