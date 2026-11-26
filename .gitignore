@@ -151,6 +151,9 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+*.env
+!.env.example
 .envrc
 .venv
 env/
@@ -158,6 +161,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.virtualenv/
+.virtualenvs/
 
 # Conda environments
 conda-meta/
@@ -221,3 +226,52 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local credentials and private keys
+.aws/
+.ssh/
+.netrc
+.npmrc
+.git-credentials
+.huggingface/token
+credentials/
+secrets/
+credentials.json
+credentials.toml
+credentials.yaml
+credentials.yml
+secrets.json
+secrets.toml
+secrets.yaml
+secrets.yml
+service-account*.json
+token.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Model weights and generated training artifacts
+/models/
+/outputs/
+/runs/
+checkpoints/
+checkpoint-*/
+wandb/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+
+# Temporary files and OS metadata
+tmp/
+.tmp/
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+Thumbs.db

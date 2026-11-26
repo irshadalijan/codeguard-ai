@@ -1,0 +1,32 @@
+# Halo and Gemma 4 compatibility
+
+Verified by reading Halo source at `9f32a5f707f0580d5fa0ced4182c52706e817c9f`. GPU behavior and artifact round trips remain to be tested on the competition environment.
+
+| Topic | Google’s Gemma guide | Halo’s documented or inspected behavior |
+| --- | --- | --- |
+| Baseline targets | The MoE tutorial adapts attention, the shared MLP and all routed expert banks. | The cookbook lists `q_proj`, `k_proj`, `v_proj`, `o_proj`. Halo excludes the vision tower’s matching wrapper modules. This is the proposed text baseline. |
+| Router | Exclude router modules and verify zero trainable router parameters. | PEFT freezes the base. The attention target list leaves the sibling router frozen. Keep `moe_balancing: none`. `fp32_router` is a precision option and has no effect here. The source rejects explicit layer freeze patterns alongside adapters. |
+| Routed experts | PEFT’s `target_parameters` names the two fused 3D tensors. | With EP or grouped-GEMM experts, Halo rejects `lora_target_parameters`. Request `experts` or the logical `gate_up_proj` and `down_proj` entries in `lora_target_modules`. Halo assigns those targets to its own grouped adapters. Attention targets can coexist in the same list. |
+| Shared MLP | The tutorial targets `gate_proj`, `up_proj` and `down_proj` on the shared pathway. | With the grouped path, Halo peels generic expert projection names out of the PEFT target list. This leaves same-named shared MLP leaves untouched by those selectors. A shared-MLP variant needs its own verified target resolution and trainable-parameter inventory. |
+| `all-linear` | Google’s text MoE example excludes towers and router explicitly. | This sentinel reaches inner vision-tower linears and does not target fused expert tensors. Its scope is too broad for the proposed baseline. |
+| Adapter options | Google’s example uses rank 16, alpha 32 and zero dropout. | Halo exposes `lora_r`, `lora_alpha`, `lora_dropout`, `use_rslora` and `use_dora`. Native grouped expert adapters require rank divisible by eight, support rsLoRA and refuse DoRA and expert tensor parallelism greater than one. |
+| Quantization | BF16 preferred. Google points to Unsloth for a genuinely four-bit 26B path. | Halo rejects bitsandbytes on EP and grouped-GEMM loads. The plain data-parallel path with stock experts and `use_grouped_gemm: false` can admit quantized loading. The matrix has no released 26B QLoRA proof and the fused tensor memory caveat still applies. |
+| Attention and layout | Google’s standalone trainer example has a different runtime. | Set `attn_implementation: sdpa`. Halo uses FlexAttention on sliding layers and an adapted global path for 512-wide heads. Gemma 4 MoE has EP and ETP paths for full tuning. Training CP, ordinary TP, PP and `padding_free` are unavailable. Use EP with ETP 1 for expert adapters. |
+
+[Google MoE guide](https://gemma.ai/tuning/moe-finetune/) · [Halo cookbook](https://whitecircle.com/halo/docs/cookbooks/halo-gemma4-moe-cookbook) · [Pinned PEFT implementation](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/halo/model_loading/parallel/peft_setup.py) · [Pinned PEFT reference](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/agent-docs/optimization/peft.md) · [Quantized load guard](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/halo/model_loading/parallel/load_rules.py)
+
+Before the first optimizer step, capture the trainable parameter names and sizes. For the baseline, require at least one language attention adapter, zero trainable router parameters, and zero trainable tower, expert or embedding parameters. Keep the expected Gemma vision-wrapper exclusion in the log. If a later experiment adds native expert adapters, check that both fused expert tensors have adapters in the intended layers and that the shared MLP status matches the run manifest.
+
+## Checkpoint and inference compatibility
+
+| Artifact | Proposed verification |
+| --- | --- |
+| Attention-only PEFT adapter | Reload the adapter with PEFT on the exact base revision loaded through Transformers’ Gemma multimodal auto class and matching processor. Serve the pinned bundled template. Check config and load diagnostics, stopping behavior, and deterministic schema-valid output on a fixed fixture suite. |
+| Standalone HF checkpoint | If needed, run `halo run merge-peft-adapters --adapter_dir <adapter> --output_dir <new-dir>`. Halo reads the recorded base revision and exposes `--base_revision`. Test the merged checkpoint in a fresh process and compare fixed prompts against base plus adapter with a declared numerical tolerance. |
+| Native expert or mixed adapter | Use the Halo resume or streaming merge path. Stock PEFT does not consume the Halo-native expert tensors. The current merge tool selects streaming automatically for native expert adapters. If that fold rejects the layout, exercise `merge_expert_lora_on_save: true` and validate the gathered export. |
+| vLLM and SGLang | Halo’s Gemma cookbook says gathered exports preserve the fused expert layout those engines read. Its results apply to the documented layouts and engine builds. Test the exact selected engine, artifact and tokenizer before claiming support. Prefer a verified merged artifact if direct adapter loading is unavailable. Inference tensor parallelism is an engine setting. |
+| macOS inference | Google documents Gemma 4 on MLX and GGUF runtimes. Preserve a canonical Hugging Face export and independently test any conversion or quantization for the chosen architecture and format. Treat local conversion and generation as post-training deployment checks. |
+
+[Halo checkpoint guide](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/human-docs/checkpoints.md) · [Merge CLI source](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/scripts/after_training/merge_peft_adapters.py) · [Streaming merge dispatch](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/halo/checkpoint/tools/adapter_merge.py) · [Google deployment overview](https://gemma.ai/models/gemma-4/)
+
+Keep the resumable trainer checkpoint private until curated. The public artifact should contain model or adapter files, the required tokenizer and processor assets or exact upstream references, model card, licenses, version metadata and checksums. Review trainer state, logs and sidecars separately before any publication.
