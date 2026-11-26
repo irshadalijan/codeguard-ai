@@ -12,4 +12,6 @@ Synthetic cases are deliberately limited static snippets without exploit payload
 
 `codeguard review DATA --output QUEUE` produces pending row IDs and a SHA-256 binding to their data and label. After inspecting each record, the reviewer writes decisions using the queue entries. Change `verification` to `{"status":"approved","reviewer_id":"reviewer-alias","reviewed_at":"YYYY-MM-DD"}` or use `rejected` with a `notes` field. Use a real review date. Apply decisions with `codeguard review DATA --decisions DECISIONS --output REVIEWED`.
 
+Pass `--report REVIEW.md` when generating the queue for a family-grouped worksheet. It includes numbered code excerpts, contract context, expected classification, findings, CWE, severity, evidence and remediation. Copy only decisions actually made into the decision JSONL, keeping the ID and checksum from the queue. Inspect siblings together for spurious changes. Unreviewed rows remain pending.
+
 The tool accepts explicit attributed decisions on unchanged pending rows. A corrected row returns to pending and gets a new content hash. Preserve the review log privately as appropriate. The tooling records human review claims and their provenance. It does not authenticate reviewers or substitute for a human decision.

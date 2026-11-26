@@ -53,10 +53,16 @@ def write_jsonl(path: Path, rows: Iterable[Any]) -> None:
     _write_lines(path, (canonical_json(row) for row in rows))
 
 
+def json_document(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False, indent=2)
+
+
 def write_json(path: Path, value: Any) -> None:
-    _write_lines(
-        path, [json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False, indent=2)]
-    )
+    _write_lines(path, [json_document(value)])
+
+
+def write_text(path: Path, text: str) -> None:
+    _write_lines(path, [text])
 
 
 def _write_lines(path: Path, rows: Iterable[str]) -> None:

@@ -4,6 +4,8 @@ Phase 0 research is complete. The project owner authorized Phase 1 local dataset
 
 Phase 1 implements corpus validation, human review, preassigned splits, reference token checks and independent scoring. The [pilot](../../reports/pilot-dataset-report.md) remains pending human review. Phase 2 requires a separate decision. GPU fit, actual Halo collation, training and checkpoint reload stay outside Phase 1.
 
+Phase 1.1 preserves the historical pilot and adds v0.2, a local review worksheet, strict evidence scoring, an integrity command, and an approval and token-budget gate. Human reviewers must resolve the v0.2 candidate labels, then freeze a separately authored private benchmark with the planned [blind protocol](../blind-benchmark-design.md). Compare against the well-prompted base using matched inference after authorization. [Phase 1.1 review](../../reports/phase-1.1-review.md)
+
 | Milestone | Proposed timing | Exit criterion |
 | --- | --- | --- |
 | Local preparation | Phase 1 | Review the synthetic pilot, freeze the code and schema, and plan a separate private final set. Use the local tooling for JSONL, group-level splits, tokenizer, mask and evaluator verification. |

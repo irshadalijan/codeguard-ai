@@ -17,6 +17,14 @@ The evaluation is independent of Halo. It scores raw model responses against app
 
 Invalid or missing predictions have no findings and miss any gold findings. The JSON report includes raw counts and metric numerators and denominators, per-category and per-status slices, and null values for zero denominators. The family bootstrap samples whole fixture families with replacement and reports seeded percentile intervals for finding F1, clean false-positive rate, insufficient-context F1 and family consistency. It requires at least two families, and reports the number of defined bootstrap replicates per metric.
 
+## Strict evidence grounding
+
+The existing `metrics` section retains lenient finding scores. Each slice adds a separate `grounding` section. Strict matching uses the same category, file and supported-range rules, then admits an edge only if inclusive line precision is at least **0.60**, recall at least **0.80**, and intersection-over-union at least **0.50**. Run maximum-cardinality matching independently on the strict graph, with the same deterministic exact-range, overlap and source-location ordering. Each prediction and gold finding contributes at most one match. Every unmatched or repeated prediction is a strict false positive, and every unmatched gold finding is a strict false negative. Freeze these settings before model inference.
+
+Span metrics sum the line intersection from the lenient one-to-one alignment and use all predicted and gold span lengths as denominators. Precision is intersection over predicted lines, recall is intersection over gold lines, and IoU is intersection over their union. Unsupported and duplicate spans add predicted lines without adding overlap. Missing and invalid responses leave gold lines in the denominator. `unsupported_evidence` counts predictions outside supplied snippets. This penalizes broad ranges without requiring exact boundary spelling.
+
+A grounded case succeeds only with the correct status and no unmatched strict findings in either direction. Clean failure rate counts a finding, invalid or missing output, or an unnecessary abstention on a clean case. Report this rate, answerable abstention, structured validity, grounded case success and strict recall alongside F1. A lower lenient false-positive rate alone cannot establish an improvement if coverage, grounding or correct abstention deteriorates. The family bootstrap also covers strict grounded F1 and clean failure rate.
+
 ## Planned comparisons
 
 - **A:** Original Gemma with a reasonable baseline prompt.
@@ -24,3 +32,7 @@ Invalid or missing predictions have no findings and miss any gold findings. The 
 - **C:** CodeGuard-Gemma with B’s frozen task prompt and comparable decoding and context limits.
 
 Primary comparison C versus B isolates the post-training change under comparable inference. Compare B versus A to estimate the prompt effect. Choose metrics, prompts, and run configuration using development data. Freeze the selection, checkpoint and decoding settings before opening the private blind set. Keep the public synthetic pilot separate from the independent final benchmark. The evaluator dry run tests mock input handling and supplies no model quality measurements.
+
+## Planned shortcut ablations
+
+On development only, run context-only, code-only and full-context views with the same case IDs, decoding budget and provenance. Score all three against the original full-input labels and track changes in abstention and grounding. Context-only accuracy is a leakage diagnostic. Code-only abstention can be appropriate when the condition lives in a second source, so report those dependency slices separately. Use paired family resampling for comparisons. Static `diagnose` output identifies candidate phrases, repeated contexts and answer openings, correlated file or symbol names, code-length cues, and cross-family clones. These ablation experiments have not been run.

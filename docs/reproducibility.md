@@ -6,6 +6,12 @@ Python 3.12 and `uv.lock` pin the local dependency graph. Runtime uses Pydantic 
 
 The curated corpus is the canonical source. Derived train and development outputs and optional HF DatasetDict are reproducible from the same bytes and configuration. Review decisions refer to the canonical content hash excluding the review itself. Publish provenance and licensing with approved artifacts according to the [official competition terms](https://whitecircle.com/halo/competition/terms).
 
+## Integrity and inference provenance
+
+`validate-manifest PACKAGE/manifest.json` checks structure, including any declared prediction checksum. `verify-integrity PACKAGE/manifest.json --dataset source=DATA --require-complete` recalculates SHA-256 for packaged artifacts, packaged split references and the supplied source. Add `--dataset private_holdout=PATH` or `--dataset evaluation=PATH` for externally stored dataset digests in the manifest, and `--predictions PATH` for a stored prediction digest. Embedded paths are package-relative, and traversal and symlinks are rejected. Missing or modified files fail verification. Unsupplied external references are reported as partial and fail when `--require-complete` is selected.
+
+When evaluating real stored predictions, place the report under the manifest directory and pass `--provenance INFERENCE.json` with `model_id`, `model_revision`, `adapter_id` and `adapter_revision` when applicable, `inference_engine`, `prompt_sha256`, `decoding_parameters`, `context_length`, `max_output_tokens`, `dataset_revision`, and `checkpoint_identity`. This operator-supplied section records actual inference provenance separately from the proposed training model and tokenizer. A null provenance field records no executed model identity. Artifact integrity establishes file consistency and does not attest to who ran inference.
+
 ## Gemma and Halo verification boundary
 
 The pinned official Gemma text tokenizer and chat template render the local reference. The reference supervises the assistant header, JSON answer, and `<turn|>` and masks earlier roles and trailing material with `-100`. It asserts a single BOS and nonempty answer span. Reserved model-control markers in source or labels are rejected. The local implementation and official tokenizer assets can run without a model or GPU. [Pinned official assets](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52)

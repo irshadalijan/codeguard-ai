@@ -2,9 +2,35 @@
 
 from typing import Self
 
-from pydantic import Field, JsonValue, model_validator
+from pydantic import Field, JsonValue, TypeAdapter, model_validator
 
-from codeguard.schemas.dataset import SHA256, Contract, GitRevision, Identifier, Text
+from codeguard.schemas.dataset import SHA256, Contract, GitRevision, Identifier, Text, relative_path
+
+_SHA256 = TypeAdapter(SHA256)
+
+
+class EvaluationProvenance(Contract):
+    """Operator-supplied identity of a completed inference run."""
+
+    model_id: Text
+    model_revision: Text
+    adapter_id: Text | None = None
+    adapter_revision: Text | None = None
+    inference_engine: Text
+    prompt_sha256: SHA256
+    decoding_parameters: dict[str, JsonValue]
+    context_length: int = Field(gt=0)
+    max_output_tokens: int = Field(gt=0)
+    dataset_revision: Text
+    checkpoint_identity: Text
+
+    @model_validator(mode="after")
+    def consistent(self) -> Self:
+        if (self.adapter_id is None) != (self.adapter_revision is None):
+            raise ValueError("adapter ID and revision must be provided together")
+        if self.max_output_tokens > self.context_length:
+            raise ValueError("output token limit exceeds context length")
+        return self
 
 
 class RunManifest(Contract):
@@ -22,11 +48,26 @@ class RunManifest(Contract):
     evaluation_settings: dict[str, JsonValue]
     environment: dict[str, Text] = Field(min_length=1)
     artifact_checksums: dict[str, SHA256]
+    artifact_paths: dict[str, str] = Field(default_factory=dict)
+    dataset_artifacts: dict[str, str] = Field(default_factory=dict)
+    evaluation_provenance: EvaluationProvenance | None = None
 
     @model_validator(mode="after")
     def unique_splits(self) -> Self:
         if len(set(self.split_ids)) != len(self.split_ids):
             raise ValueError("split identifiers must be unique")
+        if self.artifact_paths.keys() - self.artifact_checksums.keys():
+            raise ValueError("artifact path aliases need matching checksums")
+        if self.dataset_artifacts.keys() - self.dataset_checksums.keys():
+            raise ValueError("embedded dataset paths need matching checksums")
+        if "predictions_sha256" in self.evaluation_settings:
+            _SHA256.validate_python(self.evaluation_settings["predictions_sha256"], strict=True)
+        for name in (
+            *self.artifact_checksums,
+            *self.artifact_paths.values(),
+            *self.dataset_artifacts.values(),
+        ):
+            relative_path(name)
         return self
 
 

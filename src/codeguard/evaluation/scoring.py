@@ -7,7 +7,15 @@ from random import Random
 from codeguard.data.io import decode_json
 from codeguard.evaluation.providers import InferenceProvider
 from codeguard.formatting.messages import halo_conversation
-from codeguard.schemas.dataset import CATEGORIES, STATUSES, Finding, Record, Response, finding_key
+from codeguard.schemas.dataset import (
+    CATEGORIES,
+    STATUSES,
+    Evidence,
+    Finding,
+    Record,
+    Response,
+    finding_key,
+)
 
 
 @dataclass(frozen=True)
@@ -33,12 +41,33 @@ def _overlap(gold: Finding, prediction: Finding) -> int:
     return max(0, min(a.end_line, b.end_line) - max(a.start_line, b.start_line) + 1)
 
 
-def _match(gold: list[Finding], predicted: list[Finding]) -> list[tuple[Finding, Finding]]:
+def _span_length(place: Evidence) -> int:
+    return place.end_line - place.start_line + 1
+
+
+def _grounded(gold: Finding, prediction: Finding) -> bool:
+    overlap = _overlap(gold, prediction)
+    expected = _span_length(gold.evidence)
+    proposed = _span_length(prediction.evidence)
+    return (
+        overlap * 5 >= proposed * 3
+        and overlap * 5 >= expected * 4
+        and overlap * 2 >= expected + proposed - overlap
+    )
+
+
+def _match(
+    gold: list[Finding], predicted: list[Finding], *, strict: bool = False
+) -> list[tuple[Finding, Finding]]:
     """One-to-one maximum cardinality, with deterministic neighbor ordering."""
     targets: dict[int, int] = {}
     choices = []
     for expected in gold:
-        candidates = [index for index, item in enumerate(predicted) if _overlap(expected, item)]
+        candidates = [
+            index
+            for index, item in enumerate(predicted)
+            if (_grounded(expected, item) if strict else _overlap(expected, item))
+        ]
         candidates.sort(
             key=lambda index: (
                 finding_key(expected) != finding_key(predicted[index]),
@@ -92,11 +121,23 @@ def score_record(record: Record, raw: str | None) -> Outcome:
         and spans[item.evidence.path][0] <= item.evidence.start_line
         and item.evidence.end_line <= spans[item.evidence.path][1]
     ]
-    matched = _match(sorted(gold.findings, key=finding_key), sorted(supported, key=finding_key))
+    ordered_gold = sorted(gold.findings, key=finding_key)
+    ordered_pred = sorted(supported, key=finding_key)
+    matched = _match(ordered_gold, ordered_pred)
+    grounded = _match(ordered_gold, ordered_pred, strict=True)
     counts: Counter[str] = Counter(
         tp=len(matched),
         fp=len(candidate) - len(matched),
         fn=len(gold.findings) - len(matched),
+        grounded_tp=len(grounded),
+        grounded_fp=len(candidate) - len(grounded),
+        grounded_fn=len(gold.findings) - len(grounded),
+        grounded_case_success=int(
+            state == gold.status and len(grounded) == len(candidate) == len(gold.findings)
+        ),
+        evidence_overlap_lines=sum(_overlap(a, b) for a, b in matched),
+        evidence_predicted_lines=sum(_span_length(item.evidence) for item in candidate),
+        evidence_gold_lines=sum(_span_length(item.evidence) for item in gold.findings),
         duplicate_findings=len(candidate) - len(unique),
         unsupported_evidence=unsupported,
         exact_evidence=sum(a.evidence == b.evidence for a, b in matched),
@@ -106,6 +147,11 @@ def score_record(record: Record, raw: str | None) -> Outcome:
         valid=int(prediction is not None),
         clean=int(gold.status == "no_findings"),
         clean_fp=int(gold.status == "no_findings" and state == "findings"),
+        clean_failures=int(gold.status == "no_findings" and state != "no_findings"),
+        answerable=int(gold.status != "insufficient_context"),
+        answerable_abstentions=int(
+            gold.status != "insufficient_context" and state == "insufficient_context"
+        ),
         category_total=int(gold.status == "findings"),
         category_correct=int(
             gold.status == "findings"
@@ -149,13 +195,39 @@ def _rates(counts: Counter[str]) -> dict:
     }
 
 
+def _grounding_rates(counts: Counter[str]) -> dict:
+    tp, fp, fn = (counts[name] for name in ("grounded_tp", "grounded_fp", "grounded_fn"))
+    shared, predicted, gold = (
+        counts[name]
+        for name in ("evidence_overlap_lines", "evidence_predicted_lines", "evidence_gold_lines")
+    )
+    return {
+        "strict_grounded_finding_precision": _fraction(tp, tp + fp),
+        "strict_grounded_finding_recall": _fraction(tp, tp + fn),
+        "strict_grounded_finding_f1": _fraction(2 * tp, 2 * tp + fp + fn),
+        "evidence_span_precision": _fraction(shared, predicted),
+        "evidence_span_recall": _fraction(shared, gold),
+        "evidence_span_iou": _fraction(shared, predicted + gold - shared),
+        "clean_failure_rate": _fraction(counts["clean_failures"], counts["clean"]),
+        "answerable_abstention_rate": _fraction(
+            counts["answerable_abstentions"], counts["answerable"]
+        ),
+        "grounded_case_success_rate": _fraction(counts["grounded_case_success"], counts["samples"]),
+    }
+
+
 def _summarize(rows: list[Outcome]) -> dict:
     counts: Counter[str] = Counter()
     confusion = {gold: dict.fromkeys((*STATUSES, "invalid", "missing"), 0) for gold in STATUSES}
     for row in rows:
         counts.update(row.counts)
         confusion[row.gold.ground_truth.status][row.state] += 1
-    return {"counts": dict(counts), "metrics": _rates(counts), "status_confusion": confusion}
+    return {
+        "counts": dict(counts),
+        "metrics": _rates(counts),
+        "grounding": _grounding_rates(counts),
+        "status_confusion": confusion,
+    }
 
 
 def _family_score(rows: list[Outcome]) -> tuple[int, int]:
@@ -179,13 +251,15 @@ def _bootstrap(families: dict[str, list[Outcome]], repetitions: int, seed: int) 
         sample: Counter[str] = Counter()
         for index in indexes:
             sample.update(counts[index])
-        current = _rates(sample)
+        current = _rates(sample) | _grounding_rates(sample)
         current["contrastive_family_consistency"] = _fraction(
             sum(scores[index][0] for index in indexes),
             sum(scores[index][1] for index in indexes),
         )
         for key in (
             "finding_f1",
+            "strict_grounded_finding_f1",
+            "clean_failure_rate",
             "clean_false_positive_rate",
             "insufficient_context_f1",
             "contrastive_family_consistency",

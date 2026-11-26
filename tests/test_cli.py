@@ -35,7 +35,9 @@ def test_prepare_default_requires_review(tmp_path: Path, pilot_path: Path) -> No
     assert main(["validate-manifest", str(output / "manifest.json")]) == 0
 
 
-def test_approval_does_not_reassign_records(tmp_path: Path, pilot_path: Path) -> None:
+def test_approval_does_not_reassign_records(
+    tmp_path: Path, pilot_path: Path, fake_gemma_assets: Path
+) -> None:
     dry = tmp_path / "dry"
     approved = tmp_path / "approved.jsonl"
     output = tmp_path / "filtered"
@@ -55,7 +57,12 @@ def test_approval_does_not_reassign_records(tmp_path: Path, pilot_path: Path) ->
                 "reviewed_at": "2026-11-26",
             }
     write_jsonl(approved, rows)
-    assert main(["prepare", str(approved), "--output", str(output)]) == 0
+    assert (
+        main(
+            ["prepare", str(approved), "--output", str(output), "--assets", str(fake_gemma_assets)]
+        )
+        == 0
+    )
     released = json.loads((output / "splits.json").read_text())["splits"]
     assert {name: values["record_ids"] for name, values in released.items()} == expected
 

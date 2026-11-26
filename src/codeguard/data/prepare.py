@@ -1,10 +1,14 @@
 """Prepare preassigned train/dev artifacts without exporting a private holdout."""
 
 import platform
+import re
 import subprocess
+from dataclasses import asdict
 from importlib.metadata import version
+from ipaddress import ip_address
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 
 from codeguard.data.io import sha256_file, write_json, write_jsonl
 from codeguard.data.split import check_disjoint, split_records
@@ -20,7 +24,13 @@ from codeguard.formatting.gemma import (
 )
 from codeguard.formatting.messages import halo_conversation
 from codeguard.schemas.dataset import Record
-from codeguard.schemas.manifest import PhaseConfig, RunManifest
+from codeguard.schemas.manifest import EvaluationProvenance, PhaseConfig, RunManifest
+
+
+class PreparationRejected(ValueError):
+    def __init__(self, message: str, issues: list[dict]):
+        super().__init__(message)
+        self.issues = issues
 
 
 def build_manifest(
@@ -30,6 +40,9 @@ def build_manifest(
     split_ids: list[str],
     settings: dict,
     artifacts: dict[str, str],
+    artifact_paths: dict[str, str] | None = None,
+    dataset_artifacts: dict[str, str] | None = None,
+    provenance: EvaluationProvenance | None = None,
 ) -> RunManifest:
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"], text=True, capture_output=True, check=True
@@ -55,6 +68,9 @@ def build_manifest(
             "pydantic": version("pydantic"),
         },
         artifact_checksums=artifacts,
+        artifact_paths=artifact_paths or {},
+        dataset_artifacts=dataset_artifacts or {},
+        evaluation_provenance=provenance,
     )
 
 
@@ -71,6 +87,22 @@ def select_records(audit: Audit, *, allow_pending: bool) -> list[Record]:
     return rows
 
 
+def _provenance_pinned(row: Record) -> bool:
+    if row.provenance_type == "synthetic":
+        return True
+    if not row.source_url or not re.fullmatch(
+        r"[0-9a-f]{40}|[0-9a-f]{64}", row.source_revision or ""
+    ):
+        return False
+    host = (urlsplit(row.source_url).hostname or "").rstrip(".")
+    try:
+        return ip_address(host).is_global
+    except ValueError:
+        return "." in host and not host.endswith(
+            (".localhost", ".local", ".internal", ".test", ".invalid", ".example")
+        )
+
+
 def prepare(
     audit: Audit,
     output: Path,
@@ -82,12 +114,39 @@ def prepare(
     max_length: int = 2048,
     datasetdict: bool = False,
 ) -> RunManifest:
-    require_valid(audit)
+    if audit.rejections:
+        raise PreparationRejected(
+            "dataset rejected by validation", [asdict(issue) for issue in audit.rejections]
+        )
     if output.exists():
         raise ValueError("prepare requires a new output directory")
     if max_length < 1:
         raise ValueError("max length must be positive")
-    eligible_ids = {row.id for row in select_records(audit, allow_pending=allow_pending)}
+    allowed = {"approved", "pending"} if allow_pending else {"approved"}
+    quarantine = [
+        {"id": row.id, "code": "review_" + row.verification.status}
+        for row in audit.records
+        if row.verification.status not in allowed
+    ]
+    if len(quarantine) == len(audit.records):
+        raise PreparationRejected("no eligible records for export", quarantine)
+    eligible = select_records(audit, allow_pending=allow_pending)
+    if not allow_pending:
+        unresolved = [
+            {"id": row.id, "code": "unresolved_provenance"}
+            for row in eligible
+            if not _provenance_pinned(row)
+        ]
+        if unresolved:
+            raise PreparationRejected(
+                "approved records have unresolved provenance", quarantine + unresolved
+            )
+        if assets_dir is None:
+            raise PreparationRejected(
+                "regular exports require pinned tokenizer assets",
+                quarantine + [{"code": "tokenizer_required"}],
+            )
+    eligible_ids = {row.id for row in eligible}
     assigned = split_records(
         audit.records,
         seed=config.seed,
@@ -98,15 +157,35 @@ def prepare(
         name: [row for row in rows if row.id in eligible_ids] for name, rows in assigned.items()
     }
     if not all(splits.values()):
-        raise ValueError("each preassigned split needs eligible rows")
+        raise PreparationRejected(
+            "each preassigned split needs eligible rows",
+            quarantine + [{"code": "empty_eligible_split"}],
+        )
     checksums = {"source": audit.checksum}
     if blind is not None:
-        require_valid(blind)
-        check_disjoint({"source": audit.records, "blind": blind.records})
+        if blind.rejections:
+            raise PreparationRejected(
+                "private holdout rejected by validation",
+                [
+                    {
+                        "code": "invalid_private_holdout",
+                        "rejected_rows": len({issue.line for issue in blind.rejections}),
+                    }
+                ],
+            )
+        try:
+            check_disjoint({"source": audit.records, "blind": blind.records})
+        except ValueError as error:
+            raise PreparationRejected(
+                "private holdout overlaps the source corpus", [{"code": "private_holdout_overlap"}]
+            ) from error
         blind_ids = {row.id for row in blind.records}
         for pair in near_duplicates(audit.records + blind.records, config.near_duplicate_threshold):
             if (pair.first_id in blind_ids) != (pair.second_id in blind_ids):
-                raise ValueError("near-duplicate content crosses pilot and private holdout")
+                raise PreparationRejected(
+                    "near-duplicate content crosses pilot and private holdout",
+                    [{"code": "private_holdout_near_duplicate"}],
+                )
         checksums["private_holdout"] = blind.checksum
 
     if assets_dir is not None and (
@@ -115,6 +194,7 @@ def prepare(
         raise ValueError("configuration does not match the supported pinned Gemma assets")
     assets = GemmaAssets(assets_dir) if assets_dir is not None else None
     splits_report = {}
+    over_budget = []
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temporary:
         package = Path(temporary) / "package"
@@ -122,6 +202,17 @@ def prepare(
         for name, rows in splits.items():
             messages = [halo_conversation(row) for row in rows]
             encoded = [assets.encode(row["messages"]) for row in messages] if assets else []
+            excess = [
+                {
+                    "id": row.id,
+                    "code": "token_budget_exceeded",
+                    "tokens": len(item.input_ids),
+                    "limit": max_length,
+                }
+                for row, item in zip(rows, encoded, strict=assets is not None)
+                if len(item.input_ids) > max_length
+            ]
+            over_budget.extend(excess)
             splits_report[name] = {
                 "record_ids": [row.id for row in rows],
                 "family_count": len({row.fixture_family_id for row in rows}),
@@ -130,18 +221,16 @@ def prepare(
                 )
                 if assets
                 else None,
-                "over_limit_ids": [
-                    row.id
-                    for row, item in zip(rows, encoded, strict=True)
-                    if len(item.input_ids) > max_length
-                ]
-                if assets
-                else [],
+                "over_limit_ids": [issue["id"] for issue in excess],
             }
             write_jsonl(
                 package / f"{name}.records.jsonl", (row.model_dump(mode="json") for row in rows)
             )
             write_jsonl(package / f"{name}.messages.jsonl", messages)
+        if over_budget and not allow_pending:
+            raise PreparationRejected(
+                "approved records exceed the token budget", quarantine + over_budget
+            )
         if datasetdict:
             try:
                 from datasets import Dataset, DatasetDict
@@ -167,9 +256,21 @@ def prepare(
             package / "splits.json",
             {
                 "dry_run": allow_pending,
+                "training_eligible": not allow_pending,
                 "reference_mask": MASK_PROVENANCE if assets else "not_run",
                 "halo_collator_verified": False,
                 "splits": splits_report,
+            },
+        )
+        write_json(
+            package / "quality.json",
+            {
+                "training_eligible": not allow_pending,
+                "notice": "Dry-run artifacts are unsuitable for training."
+                if allow_pending
+                else "Approved and token-budget checked.",
+                "quarantined": quarantine,
+                "over_budget": over_budget,
             },
         )
         artifact_hashes = {
@@ -184,6 +285,7 @@ def prepare(
             split_ids=list(splits),
             settings={
                 "dry_run": allow_pending,
+                "training_eligible": not allow_pending,
                 "reference_token_limit": max_length,
                 "halo_collator_verified": False,
                 "tokenizer_asset_checksums": {
@@ -193,6 +295,7 @@ def prepare(
                 else {},
             },
             artifacts=artifact_hashes,
+            dataset_artifacts={name: f"{name}.records.jsonl" for name in splits},
         )
         write_json(package / "manifest.json", manifest.model_dump(mode="json"))
         package.rename(output)
