@@ -4,8 +4,10 @@ import hashlib
 import re
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
+from ipaddress import ip_address
 from itertools import combinations
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pydantic import ValidationError
 
@@ -35,6 +37,7 @@ class Audit:
     records: list[Record] = field(default_factory=list)
     rejections: list[Rejection] = field(default_factory=list)
     near_duplicates: list[NearDuplicate] = field(default_factory=list)
+    threshold: float = 0.82
 
     def report(self) -> dict:
         return {
@@ -133,7 +136,7 @@ def audit_dataset(path: Path, *, threshold: float = 0.82) -> Audit:
     if not 0 < threshold <= 1:
         raise ValueError("near-duplicate threshold must be in (0, 1]")
     checksum = hashlib.sha256()
-    audit = Audit(checksum="")
+    audit = Audit(checksum="", threshold=threshold)
     valid = {}
     ids: dict[str, list[int]] = defaultdict(list)
     contents: dict[str, list[int]] = defaultdict(list)
@@ -172,6 +175,22 @@ def audit_dataset(path: Path, *, threshold: float = 0.82) -> Audit:
     audit.rejections.sort(key=lambda item: (item.line, item.code))
     audit.near_duplicates = near_duplicates(audit.records, threshold)
     return audit
+
+
+def pinned_source_metadata(row: Record) -> bool:
+    if row.provenance_type == "synthetic":
+        return True
+    if not row.source_url or not re.fullmatch(
+        r"[0-9a-f]{40}|[0-9a-f]{64}", row.source_revision or ""
+    ):
+        return False
+    host = (urlsplit(row.source_url).hostname or "").rstrip(".")
+    try:
+        return ip_address(host).is_global
+    except ValueError:
+        return "." in host and not host.endswith(
+            (".localhost", ".local", ".internal", ".test", ".invalid", ".example")
+        )
 
 
 def apply_reviews(records: list[Record], decisions: list[ReviewDecision]) -> list[Record]:

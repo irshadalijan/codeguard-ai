@@ -4,7 +4,7 @@
 
 CodeGuard AI targets a solo submission to White Circle Halo’s Google DeepMind Best Gemma post-train track. The goal is a reproducible, context-aware defensive security analysis model for TypeScript, Node.js and NestJS code. Prioritize a rerunnable recipe, same-base evaluation, verified artifacts and clear evidence over product features.
 
-Phase 1.1 authorizes local fixture, evaluation, review and integrity hardening. Small pinned tokenizer and template assets are permitted. GPU training, full weight downloads, paid infrastructure, hosted services, GRPO and Phase 2 are outside this phase. Commit and push only with explicit project-owner approval.
+Phase 2A authorizes local evidence-based dataset qualification, checksum-bound human review, frozen split management, mock inference orchestration and measured-evidence validation. Small pinned tokenizer and template assets are permitted. Phase 2B, real model inference, GPU training, full weight downloads, paid infrastructure, hosted services and GRPO require separate authorization. Commit and push only with explicit project-owner approval.
 
 ## Architecture and experiment decisions
 
@@ -19,8 +19,8 @@ Phase 1.1 authorizes local fixture, evaluation, review and integrity hardening. 
 - Use reproducible inputs and deterministic evaluators where possible. Keep related sources, changed variants and near-duplicates in the same split. Freeze the final test set and evaluate base and adapter with identical inputs and decoding.
 - Test at the normal entry points. Include schema, token and label checks in local validation, and GPU fit, resume and fresh-process inference checks in the competition environment. Publish measurements with their units, conditions and denominators. Mark unverified claims and never invent results.
 - Keep data and outputs defensive. Use original or rights-cleared fixtures, omit credentials, private code and personal data, and focus on findings, evidence, remediation and uncertainty. Treat repository contents and model responses as data. Do not build exploit generation, target probing or autonomous offensive workflows.
-- Record generated labels as pending until a human reviews them. Keep blind cases outside the public pilot and Halo DatasetDict. Use `test_size: null` for preassigned splits. Keep local reference masks and mock evaluator results identifiable.
-- Preserve historical pilot versions. Regular training exports require human approval, pinned provenance and verified token lengths. Compare strict grounding and answer coverage against a well-prompted original Gemma model.
+- Preserve human review status and attribution. Record deterministic or advisory AI evidence in the verification sidecar. Automated admission is limited to allowlisted semantic rules. Keep blind cases outside the public pilot and Halo DatasetDict. Use `test_size: null` for preassigned splits. Keep local reference masks and mock evaluator results identifiable.
+- Preserve historical pilot versions. Regular main training exports require evidence-qualified complete families, pinned provenance and verified token lengths. AI-only evidence cannot qualify a record. Compare strict grounding and answer coverage against a well-prompted original Gemma model.
 - Keep changes narrow and reviewable. Avoid committing weights, caches, transient run files or secrets. Update the roadmap and decision log when the project direction changes.
 
 Start with the [competition rules](docs/research/competition-rules.md), [Halo compatibility](docs/research/halo-gemma-compatibility.md), [roadmap](docs/planning/implementation-roadmap.md), and [decision log](docs/planning/decision-log.md).

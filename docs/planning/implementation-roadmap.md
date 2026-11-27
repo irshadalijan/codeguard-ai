@@ -2,9 +2,11 @@
 
 Phase 0 research is complete. The project owner authorized Phase 1 local dataset and evaluation implementation. CodeGuard-Gemma remains untrained. Dates below are proposed milestones, except the official application deadline and competition window. See the [competition rules](../research/competition-rules.md).
 
-Phase 1 implements corpus validation, human review, preassigned splits, reference token checks and independent scoring. The [pilot](../../reports/pilot-dataset-report.md) remains pending human review. Phase 2 requires a separate decision. GPU fit, actual Halo collation, training and checkpoint reload stay outside Phase 1.
+Phase 1 implements corpus validation, human review, preassigned splits, reference token checks and independent scoring. The [pilot](../../reports/pilot-dataset-report.md) remains pending human review. Phase 2A is authorized for local data and experiment preparation. GPU fit, actual Halo collation, real inference, training and checkpoint reload require separate authorization.
 
 Phase 1.1 preserves the historical pilot and adds v0.2, a local review worksheet, strict evidence scoring, an integrity command, and an approval and token-budget gate. The v0.2.1 snapshot records the first 21 human approvals. Continue adjudicating pending pilot labels, then freeze a separately authored private benchmark with the planned [blind protocol](../blind-benchmark-design.md). Compare against the well-prompted base using matched inference after authorization. [Phase 1.1 validation](../../reports/phase-1.1-review.md) · [Pilot review progress](../../reports/pilot-v0.2-human-review.md)
+
+Revised Phase 2A adds evidence-based admission, a label-free assessment interface, selective human review and family-level QC. The v0.2.11 freeze contains 96 human-approved records in 32 families across all six categories, with 72 train and 24 development records. The 66 pending records remain outside the verified export. The owner approved the scoped local package on 2026-11-27. Independent assessment calibration, the private final benchmark and the runtime gates remain open. Phase 2B requires a separate decision. [Phase 2A scoped sign-off](../../reports/phase-2a-signoff.md) · [Revised verification](../../reports/automated-verification-report.md) · [Controlled expansion](phase-2-expansion-plan.md)
 
 | Milestone | Proposed timing | Exit criterion |
 | --- | --- | --- |

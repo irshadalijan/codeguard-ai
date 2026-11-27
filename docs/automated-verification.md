@@ -1,0 +1,41 @@
+# Evidence-based dataset verification
+
+The original dataset JSONL and its human review fields are immutable snapshots. The verification layer derives a checksum-bound sidecar for the current snapshot. A record still has its original `pending`, `approved` or `rejected` review status and attribution. The sidecar records the method, what it checked, its version, evidentiary state, and admissibility. Whole-family qualification follows record verification. The main complete-family export uses `evidence-v1`. The `--human-only` switch and legacy individual-record workflows reproduce the earlier policy.
+
+| Sidecar state | Meaning |
+| --- | --- |
+| `human_reviewed` | An existing human decision with its original attribution. The decision digest points to the unchanged review object. A rejection is ineligible. |
+| `deterministically_verified` | A versioned, allowlisted semantic rule confirms the scoped label and evidence. The recorded human review status can remain pending. |
+| `ai_assessed` | At least one well-formed assessment was received, with no detected disagreement or stronger qualifying evidence. The assessment is advisory. |
+| `disputed` | An objective check failed or a supplied assessor disagreed with the draft. Objective conflicts exclude the family. An advisory disagreement can withhold an automatic admission. An existing valid human approval remains attributable and is sent for adjudication. |
+| `unverified` | Structural checks may have passed. The record lacks sufficient semantic evidence for admission. An unsuccessful assessment stays visible as a receipt or error. |
+
+Multiple methods can apply to one record. Disagreement rates by method count disputed records over records with that method. Provider reports count comparable, valid outputs as the denominator and keep malformed and missing outputs separate. Disagreement measures a conflict with the current draft label. It does not establish which assessment is correct. Mock receipts have a separate identity, no compare denominator, and no effect on admission or routing.
+
+## What the checks establish
+
+- **Schema and anchor checks** establish response coherence, exact-duplicate checks and evidence positions within supplied snippets. The additional anchor check requires some code text in the selected interval. These checks do not establish that the cited mechanism causes the finding.
+- **Provenance checks** establish allowed metadata, immutable revision shape where required, and project-owned fixture declarations. They do not fetch source or confirm redistribution rights or a deployment's settings.
+- **Family and split checks** establish complete status coverage, stable group identity and a consistent contract for the automatic rule, and disjoint frozen membership. Existing duplicate and near-duplicate checks retain their thresholds. Code and label changes need a new snapshot and fresh receipts.
+- **Semantic verification** is scoped to a versioned, inspectable rule. The initial rule accepts only the project's recognized Bookmobile timetable syntax, exact consumer excerpt and shared contract. It proves that range checking admits an integer outside a finite list, that the protected sibling tests membership, and that the abstention omits the deciding predicate. It checks the exact return location and scoped draft label, remediation and low severity. It does not execute TypeScript, establish reachability outside the shown DTO boundary, or justify incident severity. Unrecognized syntax, changed consumers or contradictory evidence fail closed for automatic qualification.
+- **Human review** can consider domain meaning, rights, reachability, severity, contextual redaction and adequacy of remediation. Reuse only valid review decisions from the original snapshot. Start a successor snapshot and obtain a new decision if record contents change.
+
+An eligible contrastive family supplies all three statuses and every sibling satisfies the applicable rule or has a valid human approval. A single ineligible member excludes the family from the main export. Training output still requires pinned provenance, verified token budgets, and the frozen split. Development inference used for CodeGuard-Bench measurements keeps the human-reviewed development roster. The independent final benchmark stays entirely outside the automatic admission and assessor calibration workflows.
+
+## Provider interface and trust boundary
+
+An `AssessmentProvider` accepts an opaque record ID, language, framework, code excerpts and application context. The assessor receives neither canonical answers nor reviewer metadata. It proposes its own structured response, evidence quality, uncertainty handling, remediation relevance and optional confidence. Responses use the schema in `src/codeguard/schemas/verification.py`. The workflow rechecks the response shape and evidence locations, and records provider errors as data. The result is a claim about the assessor's proposed answer. An independent review is needed to compare free-text remediation and missing-context responses.
+
+Receipts bind the dataset and split digests, record content and public input hashes, reported provider/engine version, model identity and immutable revision for model receipts, rubric version, prompt digest, and raw response digest. Store the exact authorized prompt and runtime configuration with any future real run. Only the structured assessment and digest are carried in the receipt. The workflow makes no external calls. An operator-supplied receipt does not authenticate an engine or its claimed model. Consensus and confidence supply triage evidence only. A higher number of agreeing assessors cannot authorize training data.
+
+## Selective review and quality control
+
+The queue contains checksum-bound evidence needs, disputes and randomly sampled automatically qualified families. The default QC target is 20% of automatic families, rounded up. Sampling whole families from independently sorted IDs with a recorded seed keeps the contrastive siblings together. A zero rate is useful for audit comparisons. For the current pilot, the sole automatic family is sampled in full.
+
+Use the queue's ID and content hash with the existing human decision workflow. Copy only fields accepted by the decision schema when creating the actual decision file. If an already approved record needs correction, preserve the earlier snapshot and attribution, reopen the changed record as pending in a new snapshot, and record the adjudicated decision there. A failed QC review should hold the affected family for adjudication. Review systematic failures by rule version and suspend or narrow the rule before the next release.
+
+## Reference set and calibration
+
+The [frozen reference seed](../configs/pilot-v0.2.2-assessment-reference.json) uses the nine existing project-owner-reviewed development records across three complete families. The owner reviewed those labels separately from the assessor. The manifest records the original decision digests without creating approvals. This convenience sample shares the pilot's authoring process and covers only three categories. Treat it as a plumbing and initial calibration seed. A separate author and independent reviewer should adjudicate a larger, diverse assessor reference set before making claims about automated assessment reliability. Keep that set off the training roster and separate from the final model benchmark. Freeze its roster and digests before choosing prompts or thresholds.
+
+A future authorized run measures status agreement and joint status plus exact category, evidence span, severity and CWE agreement. Report total, valid and missing counts. Assess remediation relevance and missing-context adequacy with a blind rubric and human adjudication. Compare mean confidence with observed joint agreement in predefined bins, reporting counts and Brier score among outputs with confidence. Examine error rates by category and class, and report family-level uncertainty when the sample supports it. Use separate tuning and audit sets before choosing any future triage threshold. There is no confidence threshold for automatic admission in `evidence-v1`. Mock runs deliberately omit agreement, calibration and model-performance numbers.

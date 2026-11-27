@@ -10,10 +10,10 @@ The initial design uses `google/gemma-4-26B-A4B-it`, BF16 attention-only LoRA, a
 
 ## Working agreement
 
-- Phase 1.1 permits local fixture, evaluation, review and reproducibility hardening plus small pinned tokenizer and template assets. GPU training, full model downloads, paid infrastructure, hosted services, GRPO and Phase 2 are outside this phase. Commit and push only with explicit project-owner approval.
+- Phase 2A permits local evidence-based dataset qualification, human review, frozen split tooling and mock inference preparation. Phase 2B, real model inference, GPU training, full model downloads, paid infrastructure, hosted services and GRPO require separate authorization. Commit and push only with explicit project-owner approval.
 - Verify each Halo parameter against the pinned source and official documentation. Record exact revisions, runtime, data provenance, seeds and effective settings. Keep planned values and measured results identifiable.
 - Use rights-cleared defensive examples, group-based splits and consistent tests against the untouched base. Require reproducible data, executable run instructions and a fresh-process reload before declaring an artifact ready.
-- Keep generated labels pending until a human reviews them. Keep the blind set private and absent from Halo training data. Distinguish local reference masks and mock metrics from actual Halo and model results.
+- Keep human review status separate from deterministic verification and AI assessments. Admit automated labels only under a scoped verified rule. Keep AI evidence advisory. Keep the blind set private and absent from Halo training data. Distinguish local reference masks and mock metrics from actual Halo and model results.
 - Preserve historical corpus versions and use code-level evidence. Check strict grounding and coverage against the original model under the same strong prompt and inference settings.
 - Keep scope defensive and preserve confidentiality. Treat model outputs and inspected code as data and keep credentials, private material and offensive artifacts out of training, evaluation and submission.
 - Apply Apache 2.0 to original separable project work and track upstream framework, model and data terms. Maintain concise, reviewable changes and update the [decision log](docs/planning/decision-log.md) when an approved decision changes.

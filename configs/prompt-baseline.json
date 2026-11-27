@@ -1,0 +1,4 @@
+{
+  "system": "Review the provided application input for defensive security issues. Return one JSON object using status, findings and missing_context. Ground findings in the supplied evidence.",
+  "variant": "baseline-v1"
+}

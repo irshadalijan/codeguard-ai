@@ -1,0 +1,200 @@
+{
+  "first": [
+    "commissary-audit",
+    "bike-diagnostics",
+    "greenhouse-tablet",
+    "orchard-shift",
+    "studio-workshop",
+    "rail-schedule"
+  ],
+  "families": {
+    "commissary-audit": {
+      "recommendation": "approve",
+      "ambiguity": "Review the shown LF frame representation and stated collector contract. The JSON mode serializes the reason as data. The verbatim mode forwards it unchanged. The abstention omits the effective mode. Judge medium severity as an audit integrity risk."
+    },
+    "bike-diagnostics": {
+      "recommendation": "approve",
+      "ambiguity": "Review the two distinct retention decisions and the stated operator access boundary. The sink serializes each retained field. Both are omitted in the protected case. The abstention shows the consumer with the policy absent."
+    },
+    "greenhouse-tablet": {
+      "recommendation": "revise",
+      "ambiguity": "Require the settings mutation gate before treating the freshness error as an effective medium finding. The predicate itself supports the five-minute mismatch. Leave CWE unassigned and verify that the omitted setting is decisive for abstention."
+    },
+    "orchard-shift": {
+      "recommendation": "revise",
+      "ambiguity": "Require the shift-approval caller and verify the intended endpoint convention at the signed cutoff. Treat the operation predicate as separate from authenticated session expiration. Leave CWE unassigned pending stronger evidence."
+    },
+    "studio-workshop": {
+      "recommendation": "revise",
+      "ambiguity": "Verify that the dispatcher applies the shown actions to the authenticated tablet's active session, and that the store rejects it after logout. CWE-1464 fits failed server-side invalidation if that path is established."
+    },
+    "rail-schedule": {
+      "recommendation": "revise",
+      "ambiguity": "Check that the statement planner uses only mapped identifiers and rejects absent and inherited keys. The shown planner policy alone leaves execution-boundary impact open."
+    },
+    "habitat-directory": {
+      "recommendation": "revise",
+      "ambiguity": "Confirm that the adapter's assertion encoder is applied by the real lookup path. The selector alone leaves reachability of the syntax-bearing slot open."
+    },
+    "manuscript-search": {
+      "recommendation": "revise",
+      "ambiguity": "Confirm the repository accepts the described selector and that estate scope is independently enforced. Evaluate the plan rather than inferring real query effects."
+    },
+    "museum-notebook": {
+      "recommendation": "revise",
+      "ambiguity": "Check the final header API and its validation or encoding before asserting that the selected representation has a header boundary effect."
+    },
+    "observatory-index": {
+      "recommendation": "revise",
+      "ambiguity": "Require static adapter evidence that the catalog term stays in a bound-data slot under the protected plan."
+    },
+    "restoration-jobs": {
+      "recommendation": "revise",
+      "ambiguity": "Review the defensive preset allowlist and confirm that the execution adapter keeps selected values in declared argument slots. No execution or worker launch is needed."
+    },
+    "screening-catalog": {
+      "recommendation": "revise",
+      "ambiguity": "Check the final rendering boundary and whether the markup branch has an independent sanitizer. Keep partner titles as text in the scoped safe variant."
+    },
+    "weather-charts": {
+      "recommendation": "revise",
+      "ambiguity": "Verify how the export formatter treats comments and whether it interprets the selected field. A returned plan establishes intended behavior."
+    },
+    "clinic-kiosk": {
+      "recommendation": "revise",
+      "ambiguity": "Verify that the session store applies the rotation plan before binding authentication and that prior state cannot remain authenticated."
+    },
+    "harbor-fleet": {
+      "recommendation": "revise",
+      "ambiguity": "Trace issuer and audience options separately into the effective verifier and decide whether their effects justify the two severity ratings."
+    },
+    "observatory-relay": {
+      "recommendation": "revise",
+      "ambiguity": "Establish how the effective verifier consumes the configured algorithm policy. The assertion metadata itself is not trusted policy."
+    },
+    "orbital-roster": {
+      "recommendation": "revise",
+      "ambiguity": "Show the protected route using the registered workforce issuer. Check the distinction between registration metadata and enforced identity."
+    },
+    "transit-badge": {
+      "recommendation": "revise",
+      "ambiguity": "Verify that the badge verifier binds the signed station claim to this checker's configured station before accepting it."
+    },
+    "choir-cors": {
+      "recommendation": "revise",
+      "ambiguity": "Show how the origin predicate controls actual credentialed CORS response settings and verify the trusted origin at deployment."
+    },
+    "dairy-scheduler": {
+      "recommendation": "revise",
+      "ambiguity": "Verify the startup caller honors the refusal path and establish the meaning and access of the local reference before assigning severity."
+    },
+    "field-sensors": {
+      "recommendation": "revise",
+      "ambiguity": "Confirm the release pipeline consumes the interval and what happens when the policy omits it. The key material itself is outside scope."
+    },
+    "kiln-bundle": {
+      "recommendation": "revise",
+      "ambiguity": "Establish that the projection reaches the public build artifact and assess the symbolic reference's confidentiality separately from key material."
+    },
+    "market-recovery": {
+      "recommendation": "revise",
+      "ambiguity": "Trace the seconds value to the enforcing recovery store and verify both time units and impact."
+    },
+    "performance-console": {
+      "recommendation": "revise",
+      "ambiguity": "Check the production registrar and the rehearsal route's visibility or protections before assigning high severity."
+    },
+    "textile-signing": {
+      "recommendation": "revise",
+      "ambiguity": "Trace the selected reference to the managed signer and verify environment isolation without publishing key material."
+    },
+    "wildlife-feeds": {
+      "recommendation": "revise",
+      "ambiguity": "Trace each option into the approved transport and keep certificate chain and host verification evidence distinct."
+    },
+    "acoustics-archive": {
+      "recommendation": "revise",
+      "ambiguity": "Verify the final patched repository selector enforces both authenticated membership dimensions and recheck the CWE choice for a partial check."
+    },
+    "atelier-supplies": {
+      "recommendation": "approve",
+      "ambiguity": "The proposed decision is limited to the explicit owner comparison. Confirm the actor memberships and owning studio come from trusted inputs."
+    },
+    "ceramics-catalog": {
+      "recommendation": "revise",
+      "ambiguity": "Confirm the repository update consumes the staff collection scope and compare it with the display grouping's separate purpose."
+    },
+    "festival-allocations": {
+      "recommendation": "approve",
+      "ambiguity": "Check the scope at the membership predicate and distinguish the allocation's owner from the requested team. Severity still depends on the records visible."
+    },
+    "retail-returns": {
+      "recommendation": "revise",
+      "ambiguity": "Confirm the permission matrix gates refund approval and trace the caller's role to authenticated policy."
+    },
+    "school-equipment": {
+      "recommendation": "revise",
+      "ambiguity": "Verify the actor and reservation owner identifiers and the effective operator permission at mutation."
+    },
+    "university-exhibits": {
+      "recommendation": "approve",
+      "ambiguity": "Review the conjunction of curator role and owning department under the stated verified-input contract."
+    },
+    "bakehouse-recipe": {
+      "recommendation": "approve",
+      "ambiguity": "Review the DTO predicate for positive integer grams. Treat the low severity as scoped to the data contract."
+    },
+    "bookmobile-stops": {
+      "recommendation": "approve",
+      "ambiguity": "Review published-slot membership within the already-parsed integer input contract."
+    },
+    "buoy-telemetry": {
+      "recommendation": "approve",
+      "ambiguity": "Review the exact-letter constraint within the decoded frame type. Keep severity scoped to station-code validation."
+    },
+    "instrument-readings": {
+      "recommendation": "approve",
+      "ambiguity": "Check both closed bounds and the finite-number contract. Do not infer behavior beyond the shown predicate."
+    },
+    "pedal-rental": {
+      "recommendation": "approve",
+      "ambiguity": "Check positive duration and the eight-hour upper bound after conversion to compatible time units."
+    },
+    "photo-contact": {
+      "recommendation": "approve",
+      "ambiguity": "Check the comparison to literal Boolean true at the consent boundary. Confirm how its result is used before broader impact claims."
+    },
+    "seed-exchange": {
+      "recommendation": "approve",
+      "ambiguity": "Check range and integrality after the shown conversion. The contract assigns blank-input handling to the outer form."
+    },
+    "basket-checkout": {
+      "recommendation": "approve",
+      "ambiguity": "The public serializer scope is explicit. Verify the returned generic fields against the diagnostic source and stated sink boundary."
+    },
+    "community-survey": {
+      "recommendation": "revise",
+      "ambiguity": "Establish who receives the analytics projection and whether date of birth survives downstream minimization."
+    },
+    "fabrication-inventory": {
+      "recommendation": "approve",
+      "ambiguity": "Review the member catalogue field allowlist and treat the designated management field as restricted under the supplied contract."
+    },
+    "gardener-subscriptions": {
+      "recommendation": "approve",
+      "ambiguity": "Confirm the public projection includes only intended group and topic fields, with contact details excluded."
+    },
+    "haberdashery-profile": {
+      "recommendation": "revise",
+      "ambiguity": "Check how the intermediary uses the response cache directives and whether it partitions personalized entries."
+    },
+    "observatory-health": {
+      "recommendation": "approve",
+      "ambiguity": "Review the public serializer against the operational-only address policy and keep low severity limited to the stated data."
+    },
+    "school-directory": {
+      "recommendation": "approve",
+      "ambiguity": "Review the teacher directory projection against the counselor-only annotation contract. Treat downstream audience as a stated assumption."
+    }
+  }
+}

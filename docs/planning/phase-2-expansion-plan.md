@@ -1,0 +1,13 @@
+# Phase 2B expansion plan
+
+Phase 2B remains a proposal requiring project-owner authorization. Phase 2A qualifies the current pilot. Review unresolved records and confirm reviewer capacity before commissioning new data.
+
+1. Start with the reviewed coverage matrix from the frozen split. Prioritize injection, then authentication and configuration gaps. Count only qualified families. Design the next batch around an implementation boundary and the control expected on both sides. Use about four to six families per batch, bounded by the number a human can adjudicate before the next batch.
+2. Use original or rights-cleared static TypeScript with varied domains, frameworks and control placement. Write the business contract and intended outcome before selecting excerpts. Include one evidenced finding, one protected case and one meaningful abstention per family. Require narrow evidence, domain-appropriate severity and a defensive fix. Track dependency, authorization and serialization contexts separately where useful.
+3. Screen provenance, exact and near overlaps, review balance, convenience phrases, code and token lengths, file and symbol cues, and evidence anchors. Keep necessary omissions visible and audit length-only cues without padding. Record rejected cases and reasons. Size the next batch only after measuring review effort on the current one.
+4. Extend the frozen split. Existing families and source projects keep their assignments. Inspect newly qualified coverage by split before choosing which gaps to fill. Keep the independently authored final benchmark under its separate access and freeze process.
+5. Start with a named, small reviewed corpus for a pipeline smoke only after separate authorization, approved compute and runtime pins. A comparison experiment needs enough independent development families to report meaningful denominators and uncertainty across the targeted categories. Preregister coverage expectations and exclusion rules from review yield. The current three development families cannot establish comparative quality.
+
+## General instruction-following replay
+
+After the security-only baseline is defined, consider an independently sourced, rights-cleared replay batch near 10% of training examples. Audit token share and ensure task families, text and labels are disjoint from the separate instruction-following regression evaluation and both security evaluation splits. Freeze the replay rostering rule, seed, exact bytes, and provenance. Compare equal-setting security-only and replay variants on development. Keep the general regression benchmark as an evaluation artifact with its own rubric and checksum. [Private benchmark and regression design](../blind-benchmark-design.md)

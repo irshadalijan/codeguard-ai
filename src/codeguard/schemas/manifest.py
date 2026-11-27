@@ -5,6 +5,7 @@ from typing import Self
 from pydantic import Field, JsonValue, TypeAdapter, model_validator
 
 from codeguard.schemas.dataset import SHA256, Contract, GitRevision, Identifier, Text, relative_path
+from codeguard.schemas.inference import MeasuredInference
 
 _SHA256 = TypeAdapter(SHA256)
 
@@ -51,6 +52,7 @@ class RunManifest(Contract):
     artifact_paths: dict[str, str] = Field(default_factory=dict)
     dataset_artifacts: dict[str, str] = Field(default_factory=dict)
     evaluation_provenance: EvaluationProvenance | None = None
+    measured_inference: MeasuredInference | None = None
 
     @model_validator(mode="after")
     def unique_splits(self) -> Self:
@@ -62,6 +64,27 @@ class RunManifest(Contract):
             raise ValueError("embedded dataset paths need matching checksums")
         if "predictions_sha256" in self.evaluation_settings:
             _SHA256.validate_python(self.evaluation_settings["predictions_sha256"], strict=True)
+        measured = self.measured_inference
+        if measured is not None:
+            run, seal = measured.run, measured.seal
+            if (
+                self.evaluation_settings.get("provider") != "measured_model"
+                or self.evaluation_settings.get("predictions_sha256") != seal.predictions_sha256
+                or self.dataset_checksums.get("evaluation") != run.dataset_sha256
+                or self.dataset_checksums.get("frozen_split") != run.split_sha256
+                or self.split_ids != [run.split]
+                or self.evaluation_provenance is not None
+                or any(
+                    self.artifact_checksums.get(f"inference_{name}")
+                    != getattr(seal, f"{name}_sha256")
+                    for name in ("run", "outcomes", "errors")
+                )
+                or not {"evaluation_report", "inference_completion"}
+                <= self.artifact_checksums.keys()
+            ):
+                raise ValueError("measured manifest must bind the complete inference evidence")
+        elif self.evaluation_settings.get("provider") == "measured_model":
+            raise ValueError("measured report requires complete measured inference provenance")
         for name in (
             *self.artifact_checksums,
             *self.artifact_paths.values(),

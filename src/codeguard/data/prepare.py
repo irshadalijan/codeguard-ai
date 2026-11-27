@@ -1,18 +1,18 @@
 """Prepare preassigned train/dev artifacts without exporting a private holdout."""
 
 import platform
-import re
 import subprocess
 from dataclasses import asdict
 from importlib.metadata import version
-from ipaddress import ip_address
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
 
+from codeguard.data.frozen_splits import FrozenSplit, resolve_frozen, split_statistics
 from codeguard.data.io import sha256_file, write_json, write_jsonl
-from codeguard.data.split import check_disjoint, split_records
-from codeguard.data.validation import Audit, near_duplicates
+from codeguard.data.qualification import qualify_families
+from codeguard.data.split import HoldoutOverlap, check_holdout, split_records
+from codeguard.data.validation import Audit, pinned_source_metadata
+from codeguard.data.verification import POLICY, verify_dataset
 from codeguard.formatting.gemma import (
     ASSET_SPECS,
     ASSISTANT_MARKER,
@@ -24,7 +24,9 @@ from codeguard.formatting.gemma import (
 )
 from codeguard.formatting.messages import halo_conversation
 from codeguard.schemas.dataset import Record
+from codeguard.schemas.inference import MeasuredInference
 from codeguard.schemas.manifest import EvaluationProvenance, PhaseConfig, RunManifest
+from codeguard.schemas.verification import AssessmentRun
 
 
 class PreparationRejected(ValueError):
@@ -43,6 +45,7 @@ def build_manifest(
     artifact_paths: dict[str, str] | None = None,
     dataset_artifacts: dict[str, str] | None = None,
     provenance: EvaluationProvenance | None = None,
+    measured: MeasuredInference | None = None,
 ) -> RunManifest:
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"], text=True, capture_output=True, check=True
@@ -71,6 +74,7 @@ def build_manifest(
         artifact_paths=artifact_paths or {},
         dataset_artifacts=dataset_artifacts or {},
         evaluation_provenance=provenance,
+        measured_inference=measured,
     )
 
 
@@ -87,22 +91,6 @@ def select_records(audit: Audit, *, allow_pending: bool) -> list[Record]:
     return rows
 
 
-def _provenance_pinned(row: Record) -> bool:
-    if row.provenance_type == "synthetic":
-        return True
-    if not row.source_url or not re.fullmatch(
-        r"[0-9a-f]{40}|[0-9a-f]{64}", row.source_revision or ""
-    ):
-        return False
-    host = (urlsplit(row.source_url).hostname or "").rstrip(".")
-    try:
-        return ip_address(host).is_global
-    except ValueError:
-        return "." in host and not host.endswith(
-            (".localhost", ".local", ".internal", ".test", ".invalid", ".example")
-        )
-
-
 def prepare(
     audit: Audit,
     output: Path,
@@ -113,6 +101,11 @@ def prepare(
     assets_dir: Path | None = None,
     max_length: int = 2048,
     datasetdict: bool = False,
+    frozen: FrozenSplit | None = None,
+    complete_families: bool = False,
+    human_only: bool = False,
+    split_sha256: str | None = None,
+    assessments: tuple[AssessmentRun, ...] = (),
 ) -> RunManifest:
     if audit.rejections:
         raise PreparationRejected(
@@ -122,37 +115,67 @@ def prepare(
         raise ValueError("prepare requires a new output directory")
     if max_length < 1:
         raise ValueError("max length must be positive")
-    allowed = {"approved", "pending"} if allow_pending else {"approved"}
+    if complete_families and frozen is None:
+        raise ValueError("complete-family export requires a frozen split")
+    evidence_mode = complete_families and not human_only
+    if assessments and not evidence_mode:
+        raise ValueError("assessment receipts are only supported by evidence-qualified export")
+    assigned = resolve_frozen(audit, frozen) if frozen is not None else None
+    verification = (
+        verify_dataset(audit, assigned=assigned, split_sha256=split_sha256, assessments=assessments)
+        if evidence_mode
+        else None
+    )
+    qualification = (
+        qualify_families(audit.records, verification.results if verification else None)
+        if complete_families
+        else None
+    )
+    eligible = (
+        qualification.records
+        if qualification is not None
+        else [
+            row
+            for row in audit.records
+            if row.verification.status == "approved"
+            or (allow_pending and row.verification.status == "pending")
+        ]
+    )
+    eligible_ids = {row.id for row in eligible}
     quarantine = [
-        {"id": row.id, "code": "review_" + row.verification.status}
+        {
+            "id": row.id,
+            "code": "family_ineligible"
+            if complete_families and row.verification.status != "rejected"
+            else "review_" + row.verification.status,
+        }
         for row in audit.records
-        if row.verification.status not in allowed
+        if row.id not in eligible_ids
     ]
-    if len(quarantine) == len(audit.records):
+    if not eligible:
         raise PreparationRejected("no eligible records for export", quarantine)
-    eligible = select_records(audit, allow_pending=allow_pending)
     if not allow_pending:
         unresolved = [
             {"id": row.id, "code": "unresolved_provenance"}
             for row in eligible
-            if not _provenance_pinned(row)
+            if not pinned_source_metadata(row)
         ]
         if unresolved:
             raise PreparationRejected(
-                "approved records have unresolved provenance", quarantine + unresolved
+                "eligible records have unresolved provenance", quarantine + unresolved
             )
         if assets_dir is None:
             raise PreparationRejected(
                 "regular exports require pinned tokenizer assets",
                 quarantine + [{"code": "tokenizer_required"}],
             )
-    eligible_ids = {row.id for row in eligible}
-    assigned = split_records(
-        audit.records,
-        seed=config.seed,
-        dev_fraction=config.dev_fraction,
-        related=audit.near_duplicates,
-    )
+    if assigned is None:
+        assigned = split_records(
+            audit.records,
+            seed=config.seed,
+            dev_fraction=config.dev_fraction,
+            related=audit.near_duplicates,
+        )
     splits = {
         name: [row for row in rows if row.id in eligible_ids] for name, rows in assigned.items()
     }
@@ -174,18 +197,9 @@ def prepare(
                 ],
             )
         try:
-            check_disjoint({"source": audit.records, "blind": blind.records})
-        except ValueError as error:
-            raise PreparationRejected(
-                "private holdout overlaps the source corpus", [{"code": "private_holdout_overlap"}]
-            ) from error
-        blind_ids = {row.id for row in blind.records}
-        for pair in near_duplicates(audit.records + blind.records, config.near_duplicate_threshold):
-            if (pair.first_id in blind_ids) != (pair.second_id in blind_ids):
-                raise PreparationRejected(
-                    "near-duplicate content crosses pilot and private holdout",
-                    [{"code": "private_holdout_near_duplicate"}],
-                )
+            check_holdout(audit, blind, config.near_duplicate_threshold)
+        except HoldoutOverlap as error:
+            raise PreparationRejected(str(error), [{"code": error.code}]) from error
         checksums["private_holdout"] = blind.checksum
 
     if assets_dir is not None and (
@@ -260,6 +274,7 @@ def prepare(
                 "reference_mask": MASK_PROVENANCE if assets else "not_run",
                 "halo_collator_verified": False,
                 "splits": splits_report,
+                "statistics": split_statistics(splits),
             },
         )
         write_json(
@@ -268,11 +283,22 @@ def prepare(
                 "training_eligible": not allow_pending,
                 "notice": "Dry-run artifacts are unsuitable for training."
                 if allow_pending
-                else "Approved and token-budget checked.",
+                else "Eligible records checked against the token budget.",
                 "quarantined": quarantine,
                 "over_budget": over_budget,
+                "family_qualification": qualification.report()
+                if qualification is not None
+                else None,
             },
         )
+        if frozen is not None:
+            write_json(package / "frozen-split.json", frozen.model_dump(mode="json"))
+        if verification is not None:
+            write_json(package / "verification.json", verification.report(eligible_ids))
+            for index, run in enumerate(assessments, 1):
+                write_json(
+                    package / "assessments" / f"{index:02}.json", run.model_dump(mode="json")
+                )
         artifact_hashes = {
             path.relative_to(package).as_posix(): sha256_file(path)
             for path in sorted(package.rglob("*"))
@@ -288,6 +314,10 @@ def prepare(
                 "training_eligible": not allow_pending,
                 "reference_token_limit": max_length,
                 "halo_collator_verified": False,
+                "eligibility_policy": POLICY
+                if evidence_mode
+                else ("human_families" if complete_families else "individual"),
+                "frozen_split_version": frozen.split_version if frozen is not None else None,
                 "tokenizer_asset_checksums": {
                     name: sha256_file(assets_dir / name) for name in ASSET_SPECS
                 }

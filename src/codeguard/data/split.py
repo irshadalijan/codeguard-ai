@@ -3,8 +3,14 @@
 from collections import Counter, defaultdict
 from random import Random
 
-from codeguard.data.validation import NearDuplicate, content_checksum
+from codeguard.data.validation import Audit, NearDuplicate, content_checksum, near_duplicates
 from codeguard.schemas.dataset import Record
+
+
+class HoldoutOverlap(ValueError):
+    def __init__(self, message: str, *, near: bool = False):
+        super().__init__(message)
+        self.code = "private_holdout_near_duplicate" if near else "private_holdout_overlap"
 
 
 def check_disjoint(splits: dict[str, list[Record]]) -> None:
@@ -22,15 +28,28 @@ def check_disjoint(splits: dict[str, list[Record]]) -> None:
                     raise ValueError(f"{key} crosses {previous} and {split}: {value}")
 
 
-def split_records(
-    records: list[Record],
-    *,
-    seed: int,
-    dev_fraction: float,
-    related: list[NearDuplicate] | None = None,
-) -> dict[str, list[Record]]:
-    if not 0 < dev_fraction < 1 or seed < 0:
-        raise ValueError("invalid seed or dev fraction")
+def check_holdout(source: Audit, holdout: Audit, threshold: float) -> None:
+    if source.rejections or holdout.rejections:
+        raise ValueError("validate both corpora before checking private holdout overlap")
+    try:
+        check_disjoint({"source": source.records, "holdout": holdout.records})
+    except ValueError as error:
+        raise HoldoutOverlap(
+            "private holdout overlaps source IDs, groups or exact content"
+        ) from error
+    held_ids = {row.id for row in holdout.records}
+    if any(
+        (pair.first_id in held_ids) != (pair.second_id in held_ids)
+        for pair in near_duplicates(source.records + holdout.records, threshold)
+    ):
+        raise HoldoutOverlap(
+            "near-duplicate content crosses the source and private holdout", near=True
+        )
+
+
+def related_components(
+    records: list[Record], related: list[NearDuplicate] | None = None
+) -> list[list[Record]]:
     ordered = sorted(records, key=lambda row: row.id)
     parents = {row.id: row.id for row in ordered}
     if len(parents) != len(ordered):
@@ -54,13 +73,25 @@ def split_records(
     components: dict[str, list[Record]] = defaultdict(list)
     for row in ordered:
         components[root(row.id)].append(row)
+    return list(components.values())
+
+
+def split_records(
+    records: list[Record],
+    *,
+    seed: int,
+    dev_fraction: float,
+    related: list[NearDuplicate] | None = None,
+) -> dict[str, list[Record]]:
+    if not 0 < dev_fraction < 1 or seed < 0:
+        raise ValueError("invalid seed or dev fraction")
+    components = related_components(records, related)
     if len(components) < 2:
         raise ValueError("train and dev require at least two independent groups")
 
-    candidates = [
-        (rows, Counter(row.security_category for row in rows)) for rows in components.values()
-    ]
+    candidates = [(rows, Counter(row.security_category for row in rows)) for rows in components]
     Random(seed).shuffle(candidates)
+    ordered = sorted(records, key=lambda row: row.id)
     total = Counter(row.security_category for row in ordered)
     dev: list[Record] = []
     counts: Counter = Counter()

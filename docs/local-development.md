@@ -33,3 +33,22 @@ The following command is for the future organizer-approved Halo environment, usi
 ```bash
 PYTHONPATH=/path/to/codeguard-ai/src:/path/to/halo python /path/to/codeguard-ai/scripts/verify_halo_collator.py --halo-root /path/to/halo --halo-revision ORGANIZER_APPROVED_SHA --assets /path/to/pinned/text-assets
 ```
+
+## Phase 2A commands
+
+Use a fresh working directory. These checks use the existing CPU tooling and pinned text assets.
+
+```bash
+PILOT=datasets/fixtures/pilot-v0.2.2.jsonl
+SPLIT=configs/pilot-v0.2.2-split-v1.json
+WORK=$(mktemp -d)
+uv run --locked codeguard review-batches "$PILOT" --notes configs/phase2a-review-notes.json --output "$WORK/reviews"
+uv run --locked --extra tokens codeguard qualify "$PILOT" --split-manifest "$SPLIT" --assets .cache/codeguard/gemma --report "$WORK/qualification.json"
+uv run --locked codeguard infer-mock "$PILOT" --split-manifest "$SPLIT" --prompt configs/prompt-task.json --output "$WORK/mock"
+uv run --locked --extra tokens --extra datasetdict codeguard prepare "$PILOT" --split-manifest "$SPLIT" --complete-families --allow-pending --assets .cache/codeguard/gemma --datasetdict --output "$WORK/qualified-dry"
+uv run --locked codeguard verify-integrity "$WORK/qualified-dry/manifest.json" --dataset "source=$PILOT" --require-complete
+```
+
+The dry export uses only approved complete families when `--complete-families` is set and is marked unsuitable for training. The curated status counts and actual readiness gates are in the [qualification report](../reports/dataset-qualification-report.md).
+
+Use the [revised Phase 2A commands](../reports/automated-verification-report.md#local-reproduction) to run the label-free mock assessor, qualification and selective review. The main complete-family export now uses evidence-based admission. Add `--human-only` to reproduce the older qualification and export counts.
