@@ -26,3 +26,5 @@ Consider about 10% general instruction-following replay by training example coun
 - Release an input-only evaluation view to the inference operator only after project-owner authorization and the frozen comparison plan. Deliver sealed predictions to the adjudicator to score against the private gold labels. Record who authorized the run, which exact model and roster were used, and any controlled disclosures. The Phase 2A measured CLI is scoped to development. Final execution uses a separately authorized procedure.
 
 Keep real final cases and resources out of assessor calibration, review triage and rules authoring. The independent final benchmark still requires separate human review and authorization, with its own dataset and split checksums.
+
+The local dummy rehearsal exercised overlap rejection, the checksum freeze, and the input-only release and reviewer return under one local account. [Handoff rehearsal results](../reports/private-benchmark-handoff-rehearsal.md)
