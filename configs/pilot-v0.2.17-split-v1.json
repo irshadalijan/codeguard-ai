@@ -1,0 +1,1258 @@
+{
+  "dataset_sha256": "cd72ec4192147cf63a20789ccebd53894986d886ff60a207b9553d80358e5758",
+  "dev_fraction": 0.2,
+  "families": {
+    "acoustics-archive": "train",
+    "atelier-supplies": "dev",
+    "bakehouse-recipe": "train",
+    "basket-checkout": "train",
+    "bike-diagnostics": "train",
+    "bookmobile-stops": "train",
+    "buoy-telemetry": "train",
+    "cafeteria-menu": "train",
+    "ceramics-catalog": "train",
+    "choir-cors": "train",
+    "clinic-kiosk": "train",
+    "commissary-audit": "train",
+    "community-survey": "train",
+    "dairy-scheduler": "train",
+    "fabrication-inventory": "train",
+    "festival-allocations": "train",
+    "field-sensors": "train",
+    "gardener-subscriptions": "train",
+    "greenhouse-tablet": "train",
+    "haberdashery-profile": "dev",
+    "habitat-directory": "train",
+    "harbor-fleet": "dev",
+    "hiking-map": "dev",
+    "instrument-readings": "train",
+    "kiln-bundle": "train",
+    "library-renewals": "train",
+    "locker-session": "dev",
+    "manuscript-search": "train",
+    "market-recovery": "train",
+    "museum-loan": "train",
+    "museum-notebook": "train",
+    "observatory-health": "train",
+    "observatory-index": "train",
+    "observatory-relay": "train",
+    "orbital-roster": "train",
+    "orchard-shift": "train",
+    "parcel-tracking": "train",
+    "pedal-rental": "train",
+    "performance-console": "train",
+    "photo-contact": "train",
+    "rail-schedule": "dev",
+    "restoration-jobs": "dev",
+    "retail-returns": "train",
+    "school-directory": "train",
+    "school-equipment": "train",
+    "screening-catalog": "train",
+    "seed-exchange": "dev",
+    "station-locker": "dev",
+    "studio-workshop": "train",
+    "textile-signing": "train",
+    "transit-badge": "dev",
+    "university-exhibits": "train",
+    "weather-charts": "train",
+    "wildlife-feeds": "dev"
+  },
+  "near_duplicate_threshold": 0.82,
+  "parent_sha256": "653f783b1a229d509ddd7465fac3160e4d76be08961a2710bc34ce4b445eec17",
+  "projects": {
+    "synthetic-acoustics-archive": "train",
+    "synthetic-atelier-supplies": "dev",
+    "synthetic-bakehouse-recipe": "train",
+    "synthetic-basket-checkout": "train",
+    "synthetic-bike-diagnostics": "train",
+    "synthetic-bookmobile-stops": "train",
+    "synthetic-buoy-telemetry": "train",
+    "synthetic-cafeteria-menu": "train",
+    "synthetic-ceramics-catalog": "train",
+    "synthetic-choir-cors": "train",
+    "synthetic-clinic-kiosk": "train",
+    "synthetic-commissary-audit": "train",
+    "synthetic-community-survey": "train",
+    "synthetic-dairy-scheduler": "train",
+    "synthetic-fabrication-inventory": "train",
+    "synthetic-festival-allocations": "train",
+    "synthetic-field-sensors": "train",
+    "synthetic-gardener-subscriptions": "train",
+    "synthetic-greenhouse-tablet": "train",
+    "synthetic-haberdashery-profile": "dev",
+    "synthetic-habitat-directory": "train",
+    "synthetic-harbor-fleet": "dev",
+    "synthetic-hiking-map": "dev",
+    "synthetic-instrument-readings": "train",
+    "synthetic-kiln-bundle": "train",
+    "synthetic-library-renewals": "train",
+    "synthetic-locker-session": "dev",
+    "synthetic-manuscript-search": "train",
+    "synthetic-market-recovery": "train",
+    "synthetic-museum-loan": "train",
+    "synthetic-museum-notebook": "train",
+    "synthetic-observatory-health": "train",
+    "synthetic-observatory-index": "train",
+    "synthetic-observatory-relay": "train",
+    "synthetic-orbital-roster": "train",
+    "synthetic-orchard-shift": "train",
+    "synthetic-parcel-tracking": "train",
+    "synthetic-pedal-rental": "train",
+    "synthetic-performance-console": "train",
+    "synthetic-photo-contact": "train",
+    "synthetic-rail-schedule": "dev",
+    "synthetic-restoration-jobs": "dev",
+    "synthetic-retail-returns": "train",
+    "synthetic-school-directory": "train",
+    "synthetic-school-equipment": "train",
+    "synthetic-screening-catalog": "train",
+    "synthetic-seed-exchange": "dev",
+    "synthetic-station-locker": "dev",
+    "synthetic-studio-workshop": "train",
+    "synthetic-textile-signing": "train",
+    "synthetic-transit-badge": "dev",
+    "synthetic-university-exhibits": "train",
+    "synthetic-weather-charts": "train",
+    "synthetic-wildlife-feeds": "dev"
+  },
+  "records": {
+    "cg-0110e4b0d486179c": {
+      "approved": true,
+      "content_sha256": "2bf74eab744c3da18a99154ff30f49a0d16d34be89f1832ca87572c96f1706f0",
+      "family": "community-survey",
+      "project": "synthetic-community-survey",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-01303129d045efb2": {
+      "approved": true,
+      "content_sha256": "ae7fe7774816efc042a6ff2a71085232b27505b3dc1efd9eb8305a19bb15ec4c",
+      "family": "gardener-subscriptions",
+      "project": "synthetic-gardener-subscriptions",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-02df8cac0b4132e7": {
+      "approved": true,
+      "content_sha256": "556d3e0ecee7d192257af9e1b322983349540b70841809fbc50d9d2fb9eb70fd",
+      "family": "harbor-fleet",
+      "project": "synthetic-harbor-fleet",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-04ab68ea0943bd17": {
+      "approved": true,
+      "content_sha256": "55ad6763d36d765e7311a8e102129aac66f17dba30f0d288e9f3b7c782fb181e",
+      "family": "fabrication-inventory",
+      "project": "synthetic-fabrication-inventory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-04e059d91e23a286": {
+      "approved": true,
+      "content_sha256": "3f304ec36627e252d3a87d40d0c8c17106181e2e92f4611f03d569b844190f76",
+      "family": "acoustics-archive",
+      "project": "synthetic-acoustics-archive",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-061fb78f5cc51b9c": {
+      "approved": true,
+      "content_sha256": "ea1be8bb7a87d23ca4aea8c4c7fda3ea4f2ae5168c91583f850755212bb7799f",
+      "family": "basket-checkout",
+      "project": "synthetic-basket-checkout",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-0739dca3f3708479": {
+      "approved": true,
+      "content_sha256": "991eb3ec722f88643bb13e2a37560e0c227fd269659557022d168ae9814dff83",
+      "family": "museum-loan",
+      "project": "synthetic-museum-loan",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-0791a94899317f2a": {
+      "approved": true,
+      "content_sha256": "1594b7625a48430b1f3dab53d535909f5c33d2ffb107883975c32cdcc20af696",
+      "family": "screening-catalog",
+      "project": "synthetic-screening-catalog",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-09480b20c273395f": {
+      "approved": true,
+      "content_sha256": "d1a2ff26e934bdf65bc1137d0915859201e0a0e99e51f57e0cd27141f5e7e9f6",
+      "family": "bookmobile-stops",
+      "project": "synthetic-bookmobile-stops",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-09a786a43bcd090b": {
+      "approved": true,
+      "content_sha256": "573bc8c65727c769489a3de525a43d82d18b2ce81b401b4205e1830586bf3815",
+      "family": "observatory-relay",
+      "project": "synthetic-observatory-relay",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-0e963b2c4d819134": {
+      "approved": true,
+      "content_sha256": "e9b94ed3ed6b3e768720b297e3c11d88940e62e0fc0bc2e30cd56357e7b04504",
+      "family": "bike-diagnostics",
+      "project": "synthetic-bike-diagnostics",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-0f9de542eefeebde": {
+      "approved": true,
+      "content_sha256": "bfed87a54770b37a47a20f53c78f6fab02a3d2d2c0593be100546a04c56db53b",
+      "family": "commissary-audit",
+      "project": "synthetic-commissary-audit",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-16031df8300c9270": {
+      "approved": true,
+      "content_sha256": "d213cbc9f8d7cb298552a2650627b7612ccd3bceded39a53afb98ed33ff7b0d4",
+      "family": "harbor-fleet",
+      "project": "synthetic-harbor-fleet",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-16642f1eaf4f2b4a": {
+      "approved": false,
+      "content_sha256": "648216209d953a8fd7c5355d2a0bb26145b72521dc172c1afe1af6b1a4c86292",
+      "family": "school-directory",
+      "project": "synthetic-school-directory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-18fbbbd8e4e3148b": {
+      "approved": true,
+      "content_sha256": "22f31f05b0923e7f49f40df4ae3cbcde2c8e67039322f4b2891de7ad9fa35322",
+      "family": "cafeteria-menu",
+      "project": "synthetic-cafeteria-menu",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-193e933207fb3242": {
+      "approved": true,
+      "content_sha256": "8938f43cfe07de451f9ba1a9306d024d9bbb0db68d29ae34b326812ce7cafefb",
+      "family": "kiln-bundle",
+      "project": "synthetic-kiln-bundle",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-1ae4b825170a9f5a": {
+      "approved": true,
+      "content_sha256": "e0050079bf2ad268ce82546832242e2c94a5739b0a79ec9e89f2b8f8df2cc5b5",
+      "family": "acoustics-archive",
+      "project": "synthetic-acoustics-archive",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-1d777350c36da6ba": {
+      "approved": true,
+      "content_sha256": "a3bb0d71e4ac3bf10ee68a325e56cfc1c392ec224ae1244c4a56c239f0adf95d",
+      "family": "museum-notebook",
+      "project": "synthetic-museum-notebook",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-1ec4dddb97248d0f": {
+      "approved": false,
+      "content_sha256": "00667b0a4d82d968e17c2f208548a6cbe9b871b9673091f22987b4d99a969ec1",
+      "family": "instrument-readings",
+      "project": "synthetic-instrument-readings",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-2295501688311d5c": {
+      "approved": false,
+      "content_sha256": "2a777c1197689753026dc1231f0c1e93dcf655160703bba457ae027255a2ba29",
+      "family": "textile-signing",
+      "project": "synthetic-textile-signing",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-259c530718d5dac5": {
+      "approved": true,
+      "content_sha256": "b1494a773b17404a6809b2961c79646bde746196d997a7511184f00ea045717a",
+      "family": "library-renewals",
+      "project": "synthetic-library-renewals",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-2b7ca36a8870e1eb": {
+      "approved": true,
+      "content_sha256": "90d1677752842d9bafc145c0769e6576ff424ff1d45c2c281aa9cac332201110",
+      "family": "choir-cors",
+      "project": "synthetic-choir-cors",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-2c3b00379d355d51": {
+      "approved": false,
+      "content_sha256": "9ec35f8550428f39bf4f98ddf0d6ef3ceac04143a60d088f14d11daee780d6df",
+      "family": "photo-contact",
+      "project": "synthetic-photo-contact",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-2ec6e0f1a518faa7": {
+      "approved": true,
+      "content_sha256": "8519a077153f69660556eb38d5a6031bc38f3404397ffe0e7809fdaf269bd2ab",
+      "family": "ceramics-catalog",
+      "project": "synthetic-ceramics-catalog",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-30c457b5a790879d": {
+      "approved": true,
+      "content_sha256": "f916512dd45d47595d99617d3d35da81ec79ba2b7400f2b3488c9d7c20cbb3a3",
+      "family": "performance-console",
+      "project": "synthetic-performance-console",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-372f0a017e8033fb": {
+      "approved": true,
+      "content_sha256": "d91d62eb58b24c798c674f19b3fab570923ee4d8816fe82388b1211a76f99af5",
+      "family": "choir-cors",
+      "project": "synthetic-choir-cors",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-37d30cbc0efcc0b5": {
+      "approved": false,
+      "content_sha256": "0d326ee16c6595dfd3bc00aeee2675e2e3810fefdae48a06f42aa9a634dd4a27",
+      "family": "bakehouse-recipe",
+      "project": "synthetic-bakehouse-recipe",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-38aa0b7d84926420": {
+      "approved": true,
+      "content_sha256": "920cdbfc44031bca2e612ffabeea9fcccdbfc684b2bf3c06d910e9b00dbe9e6e",
+      "family": "kiln-bundle",
+      "project": "synthetic-kiln-bundle",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-3a5c1cd4aa74a635": {
+      "approved": true,
+      "content_sha256": "e96b2d4ead09beea4c5fe59d9e2a524879b1be6c450463096c999371c929bf8c",
+      "family": "atelier-supplies",
+      "project": "synthetic-atelier-supplies",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-3ec02d87b25e8a63": {
+      "approved": false,
+      "content_sha256": "33825bee85f622837c11435cdc20d100afdf298b2d909fec06dc4e23b1158500",
+      "family": "pedal-rental",
+      "project": "synthetic-pedal-rental",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-41117e85b76eb909": {
+      "approved": false,
+      "content_sha256": "5cd6a4650e41229d1f1673a58f1960ee9cd22653d5d37587a94729669845d70e",
+      "family": "buoy-telemetry",
+      "project": "synthetic-buoy-telemetry",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-47289cc7e7407d06": {
+      "approved": false,
+      "content_sha256": "2093cb810d873750099b70546534aa51112f3a5b73b096347d814574403e058a",
+      "family": "wildlife-feeds",
+      "project": "synthetic-wildlife-feeds",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-48f62979d3bf8d17": {
+      "approved": true,
+      "content_sha256": "cc7f1b90701fe24f3c9bd8532f66fc9bfde13e001d4814b782d6e9391bcc1edf",
+      "family": "locker-session",
+      "project": "synthetic-locker-session",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-4a18ac8e67f2db5a": {
+      "approved": false,
+      "content_sha256": "800e650ce591648ee6ad833c0c7f2afd5ed37bd60300f747230de9048380d553",
+      "family": "observatory-health",
+      "project": "synthetic-observatory-health",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-4a1f8ac4db6ea313": {
+      "approved": true,
+      "content_sha256": "d561258bc76d08a2e9b33a2ac350f129c298a841428aecde51f1751e366e145a",
+      "family": "fabrication-inventory",
+      "project": "synthetic-fabrication-inventory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-4a25520a2deef1c4": {
+      "approved": true,
+      "content_sha256": "ab13022031c6e4f7ad61d4f1ea51467b5dbe9882ca0bcf4162e13d706eacd7f9",
+      "family": "orbital-roster",
+      "project": "synthetic-orbital-roster",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-4b047452b3763953": {
+      "approved": true,
+      "content_sha256": "352ac4eca53363fdfe33c5ddfa3ffeff27838208191efa62fbea3d3d25b97383",
+      "family": "orchard-shift",
+      "project": "synthetic-orchard-shift",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-4ef8ad084648d52e": {
+      "approved": true,
+      "content_sha256": "133304bae57a4702cf0bbe8a21d00838eebf02b42b7ac0e79aa9b9d8c390d404",
+      "family": "acoustics-archive",
+      "project": "synthetic-acoustics-archive",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-523ae3d03f907fc9": {
+      "approved": true,
+      "content_sha256": "0c7d56acf70c6fd23ed0cffcaa3c3fe751aa642337d26597217fe2d03cb2d2ae",
+      "family": "studio-workshop",
+      "project": "synthetic-studio-workshop",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-525268971a340cd7": {
+      "approved": true,
+      "content_sha256": "f0211573fec9d396a1c5b3afa66f95249e66adbd5d91b95c09566815d4300e4b",
+      "family": "manuscript-search",
+      "project": "synthetic-manuscript-search",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-52a4788b735b767e": {
+      "approved": true,
+      "content_sha256": "bb9074c98aafafa1c2298f6bb14a60618364d0fe058e7f1713f78716c3b71264",
+      "family": "haberdashery-profile",
+      "project": "synthetic-haberdashery-profile",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-53414ba8150975ed": {
+      "approved": true,
+      "content_sha256": "fc4766e7e44261544601d19a611285111f35640db7e4cd764eef439faef57942",
+      "family": "observatory-relay",
+      "project": "synthetic-observatory-relay",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-55a09b86d3e891c4": {
+      "approved": true,
+      "content_sha256": "59d6833f221a259d422836efa7470c04f2303a253908c01fafe5481d37b2dc11",
+      "family": "station-locker",
+      "project": "synthetic-station-locker",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5783686266247b1f": {
+      "approved": true,
+      "content_sha256": "84bc4f657316eed791fb360a2ba5628927de058c34a4e84de6169aa07835dcc3",
+      "family": "bike-diagnostics",
+      "project": "synthetic-bike-diagnostics",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-587222d1e02bee5d": {
+      "approved": true,
+      "content_sha256": "7bcf6f11501e16c0d2e535d1fb4a17a7da9d6eb04e81cdb15d65851cbac2e90f",
+      "family": "screening-catalog",
+      "project": "synthetic-screening-catalog",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-59238c6efe5d9d7b": {
+      "approved": true,
+      "content_sha256": "3339aad57e02e85cbfbc8274eb33ce75fe0d2c2fb987ef50e92bc8622c275da4",
+      "family": "ceramics-catalog",
+      "project": "synthetic-ceramics-catalog",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5be5d35b44ab7097": {
+      "approved": true,
+      "content_sha256": "31f8dcb2c39df98c7f9e46502b90a13902c7423ff30901d44ca9cd33614b5114",
+      "family": "restoration-jobs",
+      "project": "synthetic-restoration-jobs",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5cc9798029705734": {
+      "approved": true,
+      "content_sha256": "a5114318cc39bf6ce8ad8c93ea285532a1c8296403c6d95efea20f6c3cae62c2",
+      "family": "manuscript-search",
+      "project": "synthetic-manuscript-search",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5cd855137d130705": {
+      "approved": false,
+      "content_sha256": "e3d0786da1a31272a2ec354bdb3c76dd3427186914df43950611553021147f9c",
+      "family": "textile-signing",
+      "project": "synthetic-textile-signing",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5d41e844dcbb3df5": {
+      "approved": true,
+      "content_sha256": "dc8db65cacaa91447f375cedcf76ffc1d99202253609e319acccf868b6901cdc",
+      "family": "weather-charts",
+      "project": "synthetic-weather-charts",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5d97c134ded54bf6": {
+      "approved": true,
+      "content_sha256": "4698c5f61097fa1ed478c79f9fac9fdbf2f6f4531a1b2e8febcc30610c65f790",
+      "family": "bookmobile-stops",
+      "project": "synthetic-bookmobile-stops",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5dbe5bc58677c8dc": {
+      "approved": true,
+      "content_sha256": "a51700f244f049ec3434581d95e496d5039d6f429fb6d49cff203b1010bfe098",
+      "family": "basket-checkout",
+      "project": "synthetic-basket-checkout",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-5fd766d3007818b5": {
+      "approved": true,
+      "content_sha256": "d288990280b9b9ca8a3d1383324c8804d4b84e172293d64d11070962a39c50d4",
+      "family": "school-equipment",
+      "project": "synthetic-school-equipment",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-615b7ca9f917c457": {
+      "approved": false,
+      "content_sha256": "7077f44d46ad70fa2a63d0caaff691842ef1ffb55dbe63851180788d195d11ee",
+      "family": "bakehouse-recipe",
+      "project": "synthetic-bakehouse-recipe",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-618801c72f5720b6": {
+      "approved": false,
+      "content_sha256": "3872fa127a7a4598302220f8fb5cf2cb0b626a841b6da23d5d205c406d0453d3",
+      "family": "festival-allocations",
+      "project": "synthetic-festival-allocations",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-619eb419638709c5": {
+      "approved": false,
+      "content_sha256": "a0c4b09377e3b616bafb671a348f883a86be3c745c0d9667674b4bade00b087a",
+      "family": "photo-contact",
+      "project": "synthetic-photo-contact",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-646c32d0f8388c1b": {
+      "approved": true,
+      "content_sha256": "8e4c875b05ecfaba33a79ad0c60353d5f8c2f6964c4b54a9de355e9cc2bd09cf",
+      "family": "community-survey",
+      "project": "synthetic-community-survey",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-64afb54d66bfc344": {
+      "approved": false,
+      "content_sha256": "3da32d687ff61d4582f29870387a4e9f4f2093e790e8acc191ce74017cf9b1c2",
+      "family": "seed-exchange",
+      "project": "synthetic-seed-exchange",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-6823b2b1b83df715": {
+      "approved": false,
+      "content_sha256": "f32928e70ecaeee8a0e188c34461d70a44b78f167b36ef093a789829ad2aac29",
+      "family": "festival-allocations",
+      "project": "synthetic-festival-allocations",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-68d82bcd0cfc5679": {
+      "approved": false,
+      "content_sha256": "c4c079b9884e306ee9d4752ad9a178f6ba85071409076dc12096d8cc7fcd87e9",
+      "family": "pedal-rental",
+      "project": "synthetic-pedal-rental",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-6a218615a3ffb013": {
+      "approved": true,
+      "content_sha256": "1f7a1af3515eb772f6b7d9749929671ef0cfff60794f0ca47ce3788800c1bef7",
+      "family": "haberdashery-profile",
+      "project": "synthetic-haberdashery-profile",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-6a3cddebcea49520": {
+      "approved": false,
+      "content_sha256": "bb2c4bf3517aa5f9dba20cd88b0074876162a77cee18e9f6fa6adfc895f690dc",
+      "family": "wildlife-feeds",
+      "project": "synthetic-wildlife-feeds",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-6d025623417781f5": {
+      "approved": true,
+      "content_sha256": "92722b737b1714827c41250879414d9490948230b945a87a67a038f3dcd73758",
+      "family": "fabrication-inventory",
+      "project": "synthetic-fabrication-inventory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-72afc2f81b70de39": {
+      "approved": true,
+      "content_sha256": "85b0c49f8b7b9ba90f057fa8784a1cb5fd51fd3aa4e0ff3d20002ea6bd45820b",
+      "family": "choir-cors",
+      "project": "synthetic-choir-cors",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-73c9b4ea2add8e89": {
+      "approved": true,
+      "content_sha256": "e20e7929b7c939fbb9cdce2446a81943522cc5bacca5ea1f43e671958094fd8c",
+      "family": "orchard-shift",
+      "project": "synthetic-orchard-shift",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-747890f4115f2c16": {
+      "approved": true,
+      "content_sha256": "17d0e187110858b4d56b698ae584b11978caf2fbd30566d29127258a40c31c43",
+      "family": "orbital-roster",
+      "project": "synthetic-orbital-roster",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-7764366236a50346": {
+      "approved": false,
+      "content_sha256": "f4f84a79be4f566c0ff083cbf75cd2b00a7ffbdc3d82ef9643f04580b1082a9d",
+      "family": "school-directory",
+      "project": "synthetic-school-directory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-77ea6ec2fd9a2fea": {
+      "approved": true,
+      "content_sha256": "dee1a78e24340374e8547a352947b26f8896e28b6aec7d5888c53662a1a9fb35",
+      "family": "university-exhibits",
+      "project": "synthetic-university-exhibits",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-7818f3f6f440a3c7": {
+      "approved": true,
+      "content_sha256": "df57fd316f2bd7e68cf04ff66c18cbc608884321467c081f77f1f76fc2ee626f",
+      "family": "clinic-kiosk",
+      "project": "synthetic-clinic-kiosk",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-791c5701150c060d": {
+      "approved": true,
+      "content_sha256": "cb1a014fec2867ca4b7157daedad57dc1d2a98036bc2957cfa0b26687438fdcc",
+      "family": "museum-notebook",
+      "project": "synthetic-museum-notebook",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-7ff92f2d01bc887e": {
+      "approved": true,
+      "content_sha256": "1c82d1b90ab0e82fca9c9fa82766087545b77461ced3117c2536b27b6cfd74d4",
+      "family": "museum-loan",
+      "project": "synthetic-museum-loan",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-821a3daa9cb38dfe": {
+      "approved": true,
+      "content_sha256": "45388f2868db68b81a7c01a784103a0a8092b09149b689b4cf2306a263267006",
+      "family": "transit-badge",
+      "project": "synthetic-transit-badge",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-82b76af8c2a9af48": {
+      "approved": true,
+      "content_sha256": "d0d1b1312a10e2e87d5c17edc259418ee6331f21b331aeaa39dad4b0a50d9790",
+      "family": "field-sensors",
+      "project": "synthetic-field-sensors",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-85a073820ce6904e": {
+      "approved": true,
+      "content_sha256": "817824e867b628dd6c9360305e2995a1692bf6bd48d8f944d8f50900dca51d84",
+      "family": "clinic-kiosk",
+      "project": "synthetic-clinic-kiosk",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-8947a5fbdbd9a668": {
+      "approved": true,
+      "content_sha256": "9903a759c79c5bae320609a7d7435842f9aef99ec311b54b6373540fa271f003",
+      "family": "transit-badge",
+      "project": "synthetic-transit-badge",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-89860200a376f266": {
+      "approved": true,
+      "content_sha256": "a44c8b8a8196a51903f93a70a327e3535d6fe00bb2832ac235c57536dde1f62e",
+      "family": "locker-session",
+      "project": "synthetic-locker-session",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-8b6f6776e66f457f": {
+      "approved": true,
+      "content_sha256": "92e964f0621b144aefdfd8d4751c1bc2cc0e875073c7cba35d749cf969e19d81",
+      "family": "library-renewals",
+      "project": "synthetic-library-renewals",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-8c5d07bee283e102": {
+      "approved": true,
+      "content_sha256": "2d2eaaae9b1b8f2067ee1f56293f591093e7a9c2976619a01f22947f9e91f94e",
+      "family": "atelier-supplies",
+      "project": "synthetic-atelier-supplies",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-8dc7962f1cdf20b1": {
+      "approved": true,
+      "content_sha256": "56d81c57e33e39edc6da641f5d156d909d50b65e47faa1819f250de41206e17f",
+      "family": "museum-notebook",
+      "project": "synthetic-museum-notebook",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-8e4782e7a325cb27": {
+      "approved": true,
+      "content_sha256": "8026c2a0ec0b9ba1558d81aec3401a3f43464f4c658a9893d80a69c884e0e28b",
+      "family": "manuscript-search",
+      "project": "synthetic-manuscript-search",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-90673261bbf16c01": {
+      "approved": true,
+      "content_sha256": "2d1d3d3868d8bd1fe8f28a64ef0c493825efd77a5ab94919c62d0b7edd814b34",
+      "family": "atelier-supplies",
+      "project": "synthetic-atelier-supplies",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-912eb63cc5816ac5": {
+      "approved": true,
+      "content_sha256": "13fe3611eb034a868605d82f40c9292c6ec65dc3ee10a5d7d2e3dd2afee8e9ef",
+      "family": "hiking-map",
+      "project": "synthetic-hiking-map",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-913e217a2fd4919b": {
+      "approved": true,
+      "content_sha256": "e57c3beca93081fef55ed95eb41474d14a5e30ca476276a77c792a3cda1e0ca4",
+      "family": "screening-catalog",
+      "project": "synthetic-screening-catalog",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-92b2be8ab4b31ed5": {
+      "approved": true,
+      "content_sha256": "2e2b7b95612d7e2ca7335469773b3814e262b8ec1c16cfb4653c2e0d964233c4",
+      "family": "station-locker",
+      "project": "synthetic-station-locker",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-9448e24e720ff7c2": {
+      "approved": true,
+      "content_sha256": "a54e4625452cf22567e8d098d1df867995cffeb9370257647d5c2edd6fc43545",
+      "family": "retail-returns",
+      "project": "synthetic-retail-returns",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-952bbc3601451713": {
+      "approved": true,
+      "content_sha256": "7f4c8740a03800717bba5392c6a2831332d532665f06fbb4d07d028786d72207",
+      "family": "museum-loan",
+      "project": "synthetic-museum-loan",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-961d6e07a829ef6b": {
+      "approved": false,
+      "content_sha256": "c1a934bbc1edf036ad03deebc826a0c6e857c923d7f7f653d6644911c24f6e5d",
+      "family": "seed-exchange",
+      "project": "synthetic-seed-exchange",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-96ce7d81d42af144": {
+      "approved": true,
+      "content_sha256": "ad1aeab13dd27c2d5c76717a137da6a9800e2a3aa258080f710d135b4e8949bc",
+      "family": "transit-badge",
+      "project": "synthetic-transit-badge",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-9737f1ba4e8f3121": {
+      "approved": true,
+      "content_sha256": "8ec2ff60d1181b30588e93cc45b83070171c26c940f245304cbc91a75d0ded9c",
+      "family": "habitat-directory",
+      "project": "synthetic-habitat-directory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-974e4cd709c12468": {
+      "approved": true,
+      "content_sha256": "01c8c2a377797980552de5e8cd7f890bf46cbbc678ae11964933ca0f663d9534",
+      "family": "observatory-relay",
+      "project": "synthetic-observatory-relay",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-97e2a0c169c2a0a2": {
+      "approved": true,
+      "content_sha256": "d335702256119ba5899d420e0e42d92ea041665d8f7a468e76167ab544e829bf",
+      "family": "ceramics-catalog",
+      "project": "synthetic-ceramics-catalog",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-998440e8142da9e6": {
+      "approved": true,
+      "content_sha256": "4dec603a781f092e31511b3698899c74d6d8ec18cdb461042bd29cda43b47239",
+      "family": "market-recovery",
+      "project": "synthetic-market-recovery",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-9d2b8e589b4c53e4": {
+      "approved": true,
+      "content_sha256": "aab530e432db245be4d7f12eba8da45cb0b156ed5c0e24613a0e980a43d010aa",
+      "family": "rail-schedule",
+      "project": "synthetic-rail-schedule",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-9edced5db65b745f": {
+      "approved": true,
+      "content_sha256": "09f04db9da99415877ec28aaeb477a8c6845296dbf340261b464dc451976fceb",
+      "family": "weather-charts",
+      "project": "synthetic-weather-charts",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-9efca36989b556fe": {
+      "approved": true,
+      "content_sha256": "12b3fdfde2acca58a1aaa22a6f3adb38fe6a95a4c57ac5a618c0711a413b3734",
+      "family": "market-recovery",
+      "project": "synthetic-market-recovery",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-9f9653e692df0dbf": {
+      "approved": true,
+      "content_sha256": "f0caa17702f1b1d6942b7e29b81ff68f74580db1a11ff91c6b3d033d6b17297c",
+      "family": "studio-workshop",
+      "project": "synthetic-studio-workshop",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a1f6f43c80513a87": {
+      "approved": true,
+      "content_sha256": "340f918267f4be1c03329fbae2135a22457c5d737d1ae3fc5d9be1fe7a0cf595",
+      "family": "dairy-scheduler",
+      "project": "synthetic-dairy-scheduler",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a2f900f57e04d233": {
+      "approved": true,
+      "content_sha256": "e109481088f955dbde7b1dd4e3067ed0a67ab341fba5b53a35d12c3fcf21dc4e",
+      "family": "gardener-subscriptions",
+      "project": "synthetic-gardener-subscriptions",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a458e0e21eb470c3": {
+      "approved": true,
+      "content_sha256": "8d62ba6d76192e8ec4c9db09a9d2431ec75596ddbacf17fdc29f77f13d3beaff",
+      "family": "clinic-kiosk",
+      "project": "synthetic-clinic-kiosk",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a57f247f1b439be5": {
+      "approved": false,
+      "content_sha256": "cb837f2e22e50436f5d130c345e592800e0bd5bacacfd0e635e5212e64764838",
+      "family": "buoy-telemetry",
+      "project": "synthetic-buoy-telemetry",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a599248d37076dca": {
+      "approved": false,
+      "content_sha256": "bce8a733d234b936a2e6247db6a282082c4eb03062268e5e9fd2e7bd1bef7a25",
+      "family": "textile-signing",
+      "project": "synthetic-textile-signing",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a82f57cb12a1434d": {
+      "approved": false,
+      "content_sha256": "72e83f082b1928525c989f6a9917c118432bb4c07bf31e5eacd7dd4d5960e55c",
+      "family": "instrument-readings",
+      "project": "synthetic-instrument-readings",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-a99e53f011eab483": {
+      "approved": true,
+      "content_sha256": "7701afcc47d9f7684000e6c52346dcb443b40d08501b30fbc1b36d11adc855e0",
+      "family": "parcel-tracking",
+      "project": "synthetic-parcel-tracking",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-ab2d6c6eb481decd": {
+      "approved": true,
+      "content_sha256": "ca29a88fab22a33f5c43409ac07793ae9b872bf5760dc09000d73fbed1ae969f",
+      "family": "station-locker",
+      "project": "synthetic-station-locker",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-aba37f1d32d98ca2": {
+      "approved": true,
+      "content_sha256": "af9d7fb9830dbbc2892625499bc919fabf0141a521cae2ec9405a41761afbe71",
+      "family": "locker-session",
+      "project": "synthetic-locker-session",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-af0ddbcc7c339553": {
+      "approved": true,
+      "content_sha256": "7e32edb56b6e7f77124989f0e5249c5e37ab1e9faba949eab64b7e783e06d244",
+      "family": "observatory-index",
+      "project": "synthetic-observatory-index",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-af2bb25fdbf41b2b": {
+      "approved": true,
+      "content_sha256": "b8dafe002321c5784cabe7969a581847f7fda321d967ce890e781a7c0a6b9081",
+      "family": "greenhouse-tablet",
+      "project": "synthetic-greenhouse-tablet",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-af56a2ad9e193afd": {
+      "approved": true,
+      "content_sha256": "48b007d34b100138df7fa6e8abf14ad82beac21cc045c619c56ce5c81e63f21a",
+      "family": "weather-charts",
+      "project": "synthetic-weather-charts",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-b08ae2dfe7bc4ca6": {
+      "approved": true,
+      "content_sha256": "7fa7e6f074d39a0c97ac9770dc81eab6f5a02e45d89af0774413946fc193d9b2",
+      "family": "field-sensors",
+      "project": "synthetic-field-sensors",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-b35582710f0d37f7": {
+      "approved": true,
+      "content_sha256": "028fc43a6791c00759c60fa9d2cd7e4852526a47f3e12ad74d26f1335df789dd",
+      "family": "kiln-bundle",
+      "project": "synthetic-kiln-bundle",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-b36fb7389ae9917a": {
+      "approved": false,
+      "content_sha256": "9fa21d0c82f022b2bbf4ff3b550c2f3a4fe7e124de4445519fbcbcf527ddd9c3",
+      "family": "bakehouse-recipe",
+      "project": "synthetic-bakehouse-recipe",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-b59013eae5a2ef42": {
+      "approved": true,
+      "content_sha256": "5d3497f5d11779a1c1e3138ee7783c8ad699df457ed9ebc9de3e0ddf99cef6d2",
+      "family": "habitat-directory",
+      "project": "synthetic-habitat-directory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-b637ac9fe6850f4d": {
+      "approved": false,
+      "content_sha256": "3ff47e52eb48100e9c5869d649252fc97e599636fa636a61ea21c70c6c8b75ca",
+      "family": "observatory-health",
+      "project": "synthetic-observatory-health",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-b6afc586f10fdca2": {
+      "approved": true,
+      "content_sha256": "f5e400564bddb66630448ce6317ddf86ae7ea1acd0e295bbbd34c0ddf960ec5d",
+      "family": "rail-schedule",
+      "project": "synthetic-rail-schedule",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-ba05a35832eab142": {
+      "approved": true,
+      "content_sha256": "1f51c2df6739c19cfb82d14b23398f97b6fd1cbaa5092502a070951b5948a172",
+      "family": "retail-returns",
+      "project": "synthetic-retail-returns",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-bae3ab7d4eb76d30": {
+      "approved": true,
+      "content_sha256": "7f5cc591c2d6c1875e5ba7ea31f9cd81fc6600700cbac5ea04052ca0478e2daf",
+      "family": "university-exhibits",
+      "project": "synthetic-university-exhibits",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-bb52913183d97419": {
+      "approved": true,
+      "content_sha256": "4a4c491f3a582c9b9e7872566925cd0f0be6a8aa47280ff310339bb8fcd4c5a9",
+      "family": "field-sensors",
+      "project": "synthetic-field-sensors",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-bc3cb487dd6c1299": {
+      "approved": true,
+      "content_sha256": "093d59451d751f0ae047997c5367a76666976fadedb926510736469ff5dcc20f",
+      "family": "market-recovery",
+      "project": "synthetic-market-recovery",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-bd850c9e2b3ed38b": {
+      "approved": true,
+      "content_sha256": "ee918aae690f891e29d94a62f581b827e4e4dd9c9298859fe7142c13f7c7d4a8",
+      "family": "habitat-directory",
+      "project": "synthetic-habitat-directory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-bf06aec3fd9d815c": {
+      "approved": true,
+      "content_sha256": "b90a08ca196ac20971388612c167c54a519ede1e3dc268b8550f0247490ee0bd",
+      "family": "orbital-roster",
+      "project": "synthetic-orbital-roster",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c06ad0cdeae000f3": {
+      "approved": true,
+      "content_sha256": "73ea59b0138b9bd2c9e347093015c358f9c9c7f7cc481001ba80b7bf9a963350",
+      "family": "commissary-audit",
+      "project": "synthetic-commissary-audit",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c2569d4e03573c7b": {
+      "approved": false,
+      "content_sha256": "3face50d170efb66ad7e83e41328cc8487a83837c44f11fce8bdaa43c1d50acd",
+      "family": "school-directory",
+      "project": "synthetic-school-directory",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c3aa3cf36116da93": {
+      "approved": false,
+      "content_sha256": "93f7cfb22fd32dabd70ac1a026b0aac83482db17089eb9e4e4fee99258b8f158",
+      "family": "photo-contact",
+      "project": "synthetic-photo-contact",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c3ca156e53303787": {
+      "approved": true,
+      "content_sha256": "e27e3c89db4f31678f29690e87eb468678647aa8fdf132050727a7da514ae9e5",
+      "family": "commissary-audit",
+      "project": "synthetic-commissary-audit",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c512fe854350b89f": {
+      "approved": true,
+      "content_sha256": "c715c7a7dc3c61604ea2d9a5259b828206e73e5ce96baa82060e6a67aca4c9cf",
+      "family": "observatory-index",
+      "project": "synthetic-observatory-index",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c552701b7aec8657": {
+      "approved": false,
+      "content_sha256": "5567aad9eb80f1f7e6c5b117e25b7fc8d33f7b6858f6138cad009257de0f4325",
+      "family": "seed-exchange",
+      "project": "synthetic-seed-exchange",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c6e3a0708ca61368": {
+      "approved": true,
+      "content_sha256": "eead083624a6f771dfedb0c155a5cfdb82d4a8a6f055cb9f53772209f2dc7be9",
+      "family": "school-equipment",
+      "project": "synthetic-school-equipment",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c7d16939eb1430f6": {
+      "approved": true,
+      "content_sha256": "8f3db0b9fd0f1ae9506e7b432308ef999f0e15a3d178a7c8fa30bf662abe2a1d",
+      "family": "dairy-scheduler",
+      "project": "synthetic-dairy-scheduler",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-c881ed749c02b1ce": {
+      "approved": true,
+      "content_sha256": "ad28e278caa83f0a93eaffee3baff6339a99d500f7344c972f4e7d1045d04319",
+      "family": "rail-schedule",
+      "project": "synthetic-rail-schedule",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-cad27bf464b3d356": {
+      "approved": false,
+      "content_sha256": "869ba91aa76ce6017b258e2abe205a999ae0f6fd19bd03d33b94102616c46dd6",
+      "family": "buoy-telemetry",
+      "project": "synthetic-buoy-telemetry",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-cef6a1bc7eb1a88b": {
+      "approved": true,
+      "content_sha256": "50481165604447ee960e3252f0a3d28bbfcf229e931d1aa708b5cce30a575cd0",
+      "family": "harbor-fleet",
+      "project": "synthetic-harbor-fleet",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-cf01d170a6905e0a": {
+      "approved": true,
+      "content_sha256": "36016736f2c9fb2607e004a91b798076ff95ed25d06d5ef821889a808f807679",
+      "family": "gardener-subscriptions",
+      "project": "synthetic-gardener-subscriptions",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-cf746e3e2cc9b6a0": {
+      "approved": true,
+      "content_sha256": "7c7a3a0ef9baf59f7d60cfa4dc89f8689076d2b19bea9f016749cac839c8e7dc",
+      "family": "restoration-jobs",
+      "project": "synthetic-restoration-jobs",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d11a79d676f028d0": {
+      "approved": true,
+      "content_sha256": "711bf765feeb5e8b665076fe7b1435cb79d642b5013ec518e9429a15af3c5f37",
+      "family": "greenhouse-tablet",
+      "project": "synthetic-greenhouse-tablet",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d2055401258238d9": {
+      "approved": true,
+      "content_sha256": "e55d65d40b5cff95ef61509422c45b57694070b6771cacd849df0b497a3a635f",
+      "family": "performance-console",
+      "project": "synthetic-performance-console",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d3f93bc43d25a954": {
+      "approved": false,
+      "content_sha256": "f4a69e59aa422435926f3f1871d4254fa439c714711c250b82145573e6e81291",
+      "family": "wildlife-feeds",
+      "project": "synthetic-wildlife-feeds",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d4e9af681d58ca38": {
+      "approved": true,
+      "content_sha256": "76b056dfc4f8b9e43a8d84b7bd94fcfa3f26f21ed6518a25eb7ef9b6ba4325be",
+      "family": "parcel-tracking",
+      "project": "synthetic-parcel-tracking",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d79824c64993aa38": {
+      "approved": true,
+      "content_sha256": "8fd9fcc2b694c144cad7b986018c5d8a1fd07a5ec015700f33ecf171c48de743",
+      "family": "performance-console",
+      "project": "synthetic-performance-console",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d832befef5b45076": {
+      "approved": true,
+      "content_sha256": "7463af7f05a9ece84ab16f92f0d466c5fd49921a2dedf324975d42b29cd0be28",
+      "family": "cafeteria-menu",
+      "project": "synthetic-cafeteria-menu",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d8679f16afd2471b": {
+      "approved": true,
+      "content_sha256": "a7d5c723358f57e40d823de29ec8f45b1651ed7883ab7a791572b5d8f6ea37a8",
+      "family": "university-exhibits",
+      "project": "synthetic-university-exhibits",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-d8c92bde52ee9110": {
+      "approved": true,
+      "content_sha256": "672aa1b343fd8640f887d872d11691699a0d35f3ac5a6c75c8a5a7ad60a1ff31",
+      "family": "dairy-scheduler",
+      "project": "synthetic-dairy-scheduler",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-ddd92779d5d96008": {
+      "approved": true,
+      "content_sha256": "da1c4a63460d12737743856b0cda8e3bdd5d5973ee3a15e4716223f18222a349",
+      "family": "restoration-jobs",
+      "project": "synthetic-restoration-jobs",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-df519607809b2063": {
+      "approved": true,
+      "content_sha256": "4b45881a7ee5bd854a8bd8f401773f2155570dd6e3ddb42ba7ee8b088170bb51",
+      "family": "cafeteria-menu",
+      "project": "synthetic-cafeteria-menu",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-dfdffeed5e76af98": {
+      "approved": true,
+      "content_sha256": "5bc68ba56b1fa92f8f0bfd32857bbdf66bca00f8e46bfd9ce0ee5768ae94132b",
+      "family": "hiking-map",
+      "project": "synthetic-hiking-map",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-e00dae92f37af44d": {
+      "approved": true,
+      "content_sha256": "be51d06c189819fc46545dcf76581a1211f1034db4fd54a7a8a96d8e311967e3",
+      "family": "school-equipment",
+      "project": "synthetic-school-equipment",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-e373cf308d3d711a": {
+      "approved": true,
+      "content_sha256": "7662aa4564b49381848341ce95276067077d709078ed1dcd15f08c60b452e0bd",
+      "family": "bookmobile-stops",
+      "project": "synthetic-bookmobile-stops",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-e4e08a3dc8a747b5": {
+      "approved": true,
+      "content_sha256": "2f01298ba892b0522b2d96c345abf79e3dd3955dc74a257a7a65c7cc41e2edfd",
+      "family": "studio-workshop",
+      "project": "synthetic-studio-workshop",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-e8610afd582f1a5f": {
+      "approved": true,
+      "content_sha256": "291343f7f303e4f03d8446be329868577bfdabacd6bd3577ceb08fe9259c3608",
+      "family": "library-renewals",
+      "project": "synthetic-library-renewals",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-ea0bb080b9072760": {
+      "approved": true,
+      "content_sha256": "473521a18c216c32d9e3123e420ddd7a642ab1af6af624db7df70f74066da7f5",
+      "family": "hiking-map",
+      "project": "synthetic-hiking-map",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-eec7578f57309bbe": {
+      "approved": false,
+      "content_sha256": "bffe38bb584cb195adb01a56074d15c4843f64067a763c4e11e99730a0b7e73a",
+      "family": "pedal-rental",
+      "project": "synthetic-pedal-rental",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-ef1c1498ee4dde8a": {
+      "approved": false,
+      "content_sha256": "974b173c59f9b2fe7cc6da5e013409a6526e4996c7020b1f3ba119378d1b2bff",
+      "family": "festival-allocations",
+      "project": "synthetic-festival-allocations",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f246ba0609c262a6": {
+      "approved": true,
+      "content_sha256": "b34a4a3312818943c56cb6f70d15817e0c820774831d8d5ea51b1c4d93ae2ff5",
+      "family": "basket-checkout",
+      "project": "synthetic-basket-checkout",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f2f0629d102dab0e": {
+      "approved": true,
+      "content_sha256": "8e966483e02f74089e7ad099a1d79d024d104e106aa304a708f9279f1ebeb216",
+      "family": "observatory-index",
+      "project": "synthetic-observatory-index",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f422d7638155a191": {
+      "approved": true,
+      "content_sha256": "e063298a1e7a092befef9e6a59502a101d3a51722255ca9b0f4e0e17ee56abea",
+      "family": "haberdashery-profile",
+      "project": "synthetic-haberdashery-profile",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f4ba593d449bd725": {
+      "approved": true,
+      "content_sha256": "9f8b4fe234fec63ad409e3afaccca791124615352ac1e4ff9b867ca8cb332df3",
+      "family": "parcel-tracking",
+      "project": "synthetic-parcel-tracking",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f6cab4350f482868": {
+      "approved": true,
+      "content_sha256": "3a18ac268dda45abd64cd3db5dd12672605fca27f85a7e5f8d27cf8bfdc8b284",
+      "family": "greenhouse-tablet",
+      "project": "synthetic-greenhouse-tablet",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f7c5d25624b138fc": {
+      "approved": true,
+      "content_sha256": "5fac5a250e8a3d20a7c61db1c26136519208a08fb41dc53ccc3e47b155af06e4",
+      "family": "retail-returns",
+      "project": "synthetic-retail-returns",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-f8ee0e81c15c9f76": {
+      "approved": false,
+      "content_sha256": "f72f5fb618465103db9f1e83eab8ac4c82f74f0a57c88fd8d0e478456f4ab828",
+      "family": "observatory-health",
+      "project": "synthetic-observatory-health",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-fc9b34b6525a1337": {
+      "approved": true,
+      "content_sha256": "c5b173cd69d0c2edcb7677362d0671544bd0027e2f2b075dd10bebf6beef721c",
+      "family": "bike-diagnostics",
+      "project": "synthetic-bike-diagnostics",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-fd30b159a3441799": {
+      "approved": false,
+      "content_sha256": "9caec6455628bbd3baf4400d60a2aa964a229b17e86bb2538312ba5533649307",
+      "family": "instrument-readings",
+      "project": "synthetic-instrument-readings",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-fdfa51c665e104c2": {
+      "approved": true,
+      "content_sha256": "6839524ba37a1108633d4d66bc107d1253fe0a27870d4f6212e77de14005549d",
+      "family": "orchard-shift",
+      "project": "synthetic-orchard-shift",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    },
+    "cg-fefb3da883d2da28": {
+      "approved": true,
+      "content_sha256": "7dcd0298ddaaf1836a9b5bca1df2f8eb5d7debf6cf52d21954d932d265e3d967",
+      "family": "community-survey",
+      "project": "synthetic-community-survey",
+      "provenance_sha256": "497559795dea9989ed397be2bbcc3b259c76dc1791ed8d7fe4eefd3b2265fb86"
+    }
+  },
+  "replacement_reason": null,
+  "schema_version": 1,
+  "seed": 3407,
+  "split_version": "pilot-v1"
+}

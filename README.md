@@ -6,6 +6,8 @@ Phase 1.1 adds a code-grounded synthetic pilot, strict evidence-span scoring, ar
 
 ## Run locally
 
+The Phase 2B pilot v0.2.18 export contains 162 human-approved records across 54 complete families. The frozen v0.2.11 export remains the input to the planned five-step smoke test. [Phase 2B sign-off](reports/phase-2b-signoff.md)
+
 ```bash
 uv sync --locked
 make lint test validate benchmark-dry-run
