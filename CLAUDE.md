@@ -10,7 +10,7 @@ The initial design uses `google/gemma-4-26B-A4B-it`, BF16 attention-only LoRA, a
 
 ## Working agreement
 
-- Phase 2A permits local evidence-based dataset qualification, human review, frozen split tooling and mock inference preparation. Phase 2B, real model inference, GPU training, full model downloads, paid infrastructure, hosted services and GRPO require separate authorization. Commit and push only with explicit project-owner approval.
+- Phase 2B is authorized for local dataset work, beginning with a small pending-family review for access control and sensitive-data exposure. Keep v0.2.11 frozen and bind explicit owner decisions to reviewed content in a successor snapshot. The five-step smoke test and checkpoint reload are separately authorized after organizer access and quota are confirmed. Follow [AGENTS.md](AGENTS.md) for runtime restrictions. Commit and push only with explicit project-owner approval.
 - Verify each Halo parameter against the pinned source and official documentation. Record exact revisions, runtime, data provenance, seeds and effective settings. Keep planned values and measured results identifiable.
 - Use rights-cleared defensive examples, group-based splits and consistent tests against the untouched base. Require reproducible data, executable run instructions and a fresh-process reload before declaring an artifact ready.
 - Keep human review status separate from deterministic verification and AI assessments. Admit automated labels only under a scoped verified rule. Keep AI evidence advisory. Keep the blind set private and absent from Halo training data. Distinguish local reference masks and mock metrics from actual Halo and model results.

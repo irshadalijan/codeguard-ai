@@ -4,7 +4,9 @@
 
 CodeGuard AI targets a solo submission to White Circle Halo’s Google DeepMind Best Gemma post-train track. The goal is a reproducible, context-aware defensive security analysis model for TypeScript, Node.js and NestJS code. Prioritize a rerunnable recipe, same-base evaluation, verified artifacts and clear evidence over product features.
 
-Phase 2A authorizes local evidence-based dataset qualification, checksum-bound human review, frozen split management, mock inference orchestration and measured-evidence validation. Small pinned tokenizer and template assets are permitted. Phase 2B, real model inference, GPU training, full weight downloads, paid infrastructure, hosted services and GRPO require separate authorization. Commit and push only with explicit project-owner approval.
+The project owner authorized local Phase 2B dataset work. Start with checksum-bound review of four to six pending pilot families, prioritizing access control and sensitive-data exposure. Keep v0.2.11 and its split assignments frozen. Apply only explicit human decisions in a successor snapshot. Local qualification, split management, mock inference, measured-evidence validation and small pinned text assets remain permitted.
+
+Separate runtime authorization covers preflight, one five-step Halo smoke test on the frozen pilot, and checkpoint reload after organizer access and quota are confirmed. Fetch approved weights only in that environment and only if needed. Other model runs, paid infrastructure, hosted services and GRPO require separate authorization. Commit and push only with explicit project-owner approval.
 
 ## Architecture and experiment decisions
 
