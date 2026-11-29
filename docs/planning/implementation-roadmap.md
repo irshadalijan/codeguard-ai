@@ -8,7 +8,7 @@ Phase 1.1 preserves the historical pilot and adds v0.2, a local review worksheet
 
 Revised Phase 2A adds evidence-based admission, a label-free assessment interface, selective human review and family-level QC. The v0.2.11 freeze contains 96 human-approved records in 32 families across all six categories, with 72 train and 24 development records. The 66 pending records remain outside the verified export. The owner approved the scoped local package on 2026-11-27. Independent assessment calibration and the private final benchmark remain open. [Phase 2A scoped sign-off](../../reports/phase-2a-signoff.md) · [Revised verification](../../reports/automated-verification-report.md)
 
-Phase 2B local dataset work qualified all 162 synthetic records in v0.2.18, with 129 train and 33 development records under the unchanged pilot-v1 assignments. The verified export and scoped sign-off are prepared. The separately authorized five-step smoke test uses the frozen v0.2.11 export and awaits organizer access and quota. [Phase 2B sign-off](../../reports/phase-2b-signoff.md) · [Controlled expansion](phase-2-expansion-plan.md)
+Phase 2B local dataset work qualified all 162 synthetic records in v0.2.18, with 129 train and 33 development records under the unchanged pilot-v1 assignments. The owner approved the verified export and scoped sign-off on 2026-11-29. The separately authorized five-step smoke test uses the frozen v0.2.11 export and awaits organizer access and quota. [Phase 2B sign-off](../../reports/phase-2b-signoff.md) · [Controlled expansion](phase-2-expansion-plan.md)
 
 | Milestone | Proposed timing | Exit criterion |
 | --- | --- | --- |

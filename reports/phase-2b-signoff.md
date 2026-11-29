@@ -1,6 +1,6 @@
 # Phase 2B scoped sign-off
 
-Prepared for owner sign-off on 2026-11-29. The owner approved all 33 Batch 03 and 04 records as reviewed in [pilot v0.2.17](../datasets/fixtures/pilot-v0.2.17.jsonl). The checkout records those approvals in [pilot v0.2.18](../datasets/fixtures/pilot-v0.2.18.jsonl) with its [pilot-v1 split manifest](../configs/pilot-v0.2.18-split-v1.json). This sign-off covers the reviewed synthetic pilot and its verified local data export.
+The project owner approved this scoped Phase 2B sign-off on 2026-11-29. The owner approved all 33 Batch 03 and 04 records as reviewed in [pilot v0.2.17](../datasets/fixtures/pilot-v0.2.17.jsonl). The checkout records those approvals in [pilot v0.2.18](../datasets/fixtures/pilot-v0.2.18.jsonl) with its [pilot-v1 split manifest](../configs/pilot-v0.2.18-split-v1.json). This sign-off covers the reviewed synthetic pilot and its verified local data export.
 
 ## Corpus and review
 
