@@ -2,6 +2,8 @@
 
 Target approximately **150 cases from about 50 independently authored families**. Balance the six security categories and the three statuses where feasible. Use different repositories or synthetic source projects, control placement, frameworks, terminology, and implementations from any training or development corpus. Include multi-file service/controller/policy chains, difficult secure cases, and cases where surrounding context changes the answer. Require human-reviewed gold labels with narrowly justified spans and an adjudication note for disagreements.
 
+Use the [independent authoring brief](private-benchmark-authoring-brief.md) for the first four to six families. It specifies category coverage, evidence, review decisions, and private submission.
+
 ## Isolation and freeze
 
 1. Assign opaque IDs and source project/family IDs. Author privately with separate reviewers and no reuse from the pilot. Keep the benchmark under the ignored private paths or outside the repo. The working tree should contain the protocol only.
