@@ -1,4 +1,5 @@
 import json
+import logging
 from dataclasses import replace
 from pathlib import Path
 
@@ -304,6 +305,125 @@ def test_measured_path_refuses_mock_and_detects_changed_bytes(pilot, tmp_path):
     (directory / "predictions.jsonl").write_text('{"id":"forged","response":"mock"}\n')
     with pytest.raises(ValueError, match="checksum mismatch"):
         load_completed(directory)
+
+
+@pytest.mark.parametrize(
+    ("problem", "error"),
+    [
+        (None, None),
+        ("prompt", "pinned task prompt"),
+        ("settings", "identical deterministic generation settings"),
+        ("model", "share the base revision"),
+        ("tokenizer", "share the base revision"),
+        ("checkpoint", "same base checkpoint hash"),
+        ("adapter", "arm C requires an adapter"),
+        ("roster", "exact frozen roster"),
+        ("view", "full view for all arms"),
+        ("mock", "mock run cannot supply measured inference provenance"),
+        ("tampered", "artifact checksum mismatch"),
+        ("report", "outside the sealed run directories"),
+    ],
+)
+def test_verify_comparison_checks_sealed_development_runs(pilot, tmp_path, caplog, problem, error):
+    # Synthetic identities exercise provenance checks through the CLI without a model run.
+    class TestTransport(MockGenerationProvider):
+        def __init__(self, identity: InferenceIdentity):
+            self.identity = identity
+
+    audit, frozen = pilot
+    baseline = Prompt(variant="test-baseline", system="Review the code.")
+    task = Prompt(variant="test-task", system="Review the code and cite evidence.")
+    baseline_path, task_path = tmp_path / "baseline.json", tmp_path / "task.json"
+    baseline_path.write_text(baseline.model_dump_json())
+    task_path.write_text(task.model_dump_json())
+    identity = InferenceIdentity(
+        kind="model",
+        engine="test-transport",
+        engine_version="0",
+        model_id="test-only",
+        model_revision="a" * 40,
+        tokenizer_revision="b" * 40,
+        checkpoint_sha256="c" * 64,
+    )
+    adapted = identity.model_copy(
+        update={
+            "adapter_id": "test-adapter",
+            "adapter_revision": "d" * 40,
+            "checkpoint_sha256": "e" * 64,
+        }
+    )
+    if problem == "checkpoint":
+        base_b = identity.model_copy(update={"checkpoint_sha256": "f" * 64})
+    else:
+        base_b = identity
+    if problem == "model":
+        adapted = adapted.model_copy(update={"model_revision": "f" * 40})
+    if problem == "tokenizer":
+        adapted = adapted.model_copy(update={"tokenizer_revision": "f" * 40})
+    if problem == "adapter":
+        adapted = identity
+    if problem == "mock":
+        adapted = MockGenerationProvider.identity
+    selected = (
+        Prompt(variant="test-other", system="Use a different prompt.")
+        if problem == "prompt"
+        else task
+    )
+    directories = [tmp_path / arm for arm in ("a", "b", "c")]
+    for i, (directory, prompt, run_identity) in enumerate(
+        zip(directories, (baseline, task, selected), (identity, base_b, adapted), strict=True)
+    ):
+        transport = TestTransport(run_identity)
+        run, requests = plan_development_run(
+            audit,
+            frozen,
+            sha256_file(SPLIT),
+            prompt=prompt,
+            view="code-only" if i == 2 and problem == "view" else "full",
+            settings=GenerationSettings(
+                context_length=8192,
+                max_output_tokens=64 if i == 2 and problem == "settings" else 32,
+                decoding={"do_sample": False},
+            ),
+            identity=run_identity,
+        )
+        if i == 2 and problem == "roster":
+            requests.pop(run.roster[0].id)
+            run = run.model_copy(update={"roster": run.roster[1:]})
+        run_inference(run, requests, transport, directory)
+
+    if problem == "tampered":
+        (directories[2] / "predictions.jsonl").write_text("modified\n")
+    report_path = (directories[2] if problem == "report" else tmp_path) / "comparison.json"
+    argv = [
+        "verify-comparison",
+        str(SOURCE),
+        "--split-manifest",
+        str(SPLIT),
+        "--baseline-prompt",
+        str(baseline_path),
+        "--task-prompt",
+        str(task_path),
+        "--arm-a",
+        str(directories[0]),
+        "--arm-b",
+        str(directories[1]),
+        "--arm-c",
+        str(directories[2]),
+        "--report",
+        str(report_path),
+    ]
+    if error is not None:
+        caplog.set_level(logging.INFO, logger="codeguard")
+        assert main(argv) == 2 and error in caplog.text
+        assert not report_path.exists()
+        return
+
+    assert main(argv) == 0
+    report = json.loads(report_path.read_bytes())
+    assert report["status"] == "verified" and report["record_count"] == 9
+    assert report["arms"]["B"]["prompt_sha256"] == report["arms"]["C"]["prompt_sha256"]
+    assert report["arms"]["C"]["identity"]["adapter_id"] == "test-adapter"
 
 
 def test_missing_model_revision_adapter_revision_and_measured_evidence(tmp_path):

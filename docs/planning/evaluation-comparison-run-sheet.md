@@ -48,4 +48,15 @@ SPLIT=configs/pilot-v0.2.18-split-v1.json
   --predictions "$PACKAGE/run/predictions.jsonl" --require-complete
 ```
 
+Before reporting the A/B/C deltas, run the comparison check on the three sealed inference directories. Set `TASK_PROMPT` to the selected frozen prompt file and use a fresh report outside the sealed directories.
+
+```bash
+.venv/bin/codeguard verify-comparison "$PILOT" --split-manifest "$SPLIT" \
+  --baseline-prompt configs/prompt-baseline.json --task-prompt "$TASK_PROMPT" \
+  --arm-a "$ARM_A/run" --arm-b "$ARM_B/run" --arm-c "$ARM_C/run" \
+  --report "$COMPARISON_REPORT"
+```
+
+The comparison check rederives the exact development roster, verifies each seal, and enforces the full view, pinned prompts, identical B/C request hashes, matched deterministic settings, and declared base, tokenizer, and engine identity. It verifies the base checkpoint hash for A and B and requires adapter provenance for C. The report records provenance and counts. Effective precision, template bytes, and C's underlying base checkpoint bytes still need confirmation from the runtime record.
+
 Before releasing any private inputs, freeze the selected prompt, model and adapter identities, scorer, settings, and final comparison roster with the custodian. The adjudicator retains the final labels and scores the sealed predictions after explicit authorization. The development CLI above covers the public development roster. [Private benchmark handoff](../blind-benchmark-design.md#operational-handoff)

@@ -41,6 +41,7 @@ from codeguard.evaluation.assessment import (
     freeze_reference,
     measure_reference,
 )
+from codeguard.evaluation.comparison import verify_development_comparison
 from codeguard.evaluation.orchestration import measured_inputs, plan_development_run, run_inference
 from codeguard.evaluation.providers import MockGenerationProvider, StoredPredictions
 from codeguard.evaluation.scoring import evaluate, evaluate_provider
@@ -543,6 +544,35 @@ def _measured_evaluation(args: argparse.Namespace) -> int:
     return 0
 
 
+def _verify_comparison(args: argparse.Namespace) -> int:
+    directories = (args.arm_a, args.arm_b, args.arm_c)
+    _distinct(
+        [
+            args.dataset,
+            args.split_manifest,
+            args.baseline_prompt,
+            args.task_prompt,
+            args.report,
+            *directories,
+        ]
+    )
+    if args.report is not None and any(
+        args.report.resolve().is_relative_to(directory.resolve()) for directory in directories
+    ):
+        raise ValueError("comparison report must be outside the sealed run directories")
+    audit, frozen, digest = _inference_source(args.dataset, args.split_manifest)
+    report = verify_development_comparison(
+        audit,
+        frozen,
+        digest,
+        directories,
+        baseline_prompt=Prompt.model_validate(_read(args.baseline_prompt)),
+        task_prompt=Prompt.model_validate(_read(args.task_prompt)),
+    )
+    _write_report(args.report, report)
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="codeguard")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -635,6 +665,14 @@ def _parser() -> argparse.ArgumentParser:
     measured.add_argument("--output", type=Path, required=True)
     measured.add_argument("--manifest", type=Path, required=True)
     measured.add_argument("--bootstrap", type=int, default=0)
+    comparison = command("verify-comparison", _verify_comparison, dataset=True)
+    comparison.add_argument("--split-manifest", type=Path, required=True)
+    comparison.add_argument("--baseline-prompt", type=Path, required=True)
+    comparison.add_argument("--task-prompt", type=Path, required=True)
+    comparison.add_argument("--arm-a", type=Path, required=True)
+    comparison.add_argument("--arm-b", type=Path, required=True)
+    comparison.add_argument("--arm-c", type=Path, required=True)
+    comparison.add_argument("--report", type=Path)
     command("fetch-tokenizer", _fetch).add_argument("directory", type=Path)
     command("validate-manifest", _manifest).add_argument("path", type=Path)
     integrity = command("verify-integrity", _integrity)
