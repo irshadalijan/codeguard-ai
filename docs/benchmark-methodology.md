@@ -33,6 +33,8 @@ A grounded case succeeds only with the correct status and no unmatched strict fi
 
 Primary comparison C versus B isolates the post-training change under comparable inference. Compare B versus A to estimate the prompt effect. Choose metrics, prompts, and run configuration using development data. Freeze the selection, checkpoint and decoding settings before opening the private blind set. Keep the public synthetic pilot separate from the independent final benchmark. The evaluator dry run tests mock input handling and supplies no model quality measurements.
 
+The [development comparison run sheet](planning/evaluation-comparison-run-sheet.md) pins the v0.2.18 roster, candidate prompt digests, matched settings, and selection order.
+
 ## Planned shortcut ablations
 
 On development only, run context-only, code-only and full-context views with the same case IDs, decoding budget and provenance. Score all three against the original full-input labels and track changes in abstention and grounding. Context-only accuracy is a leakage diagnostic. Code-only abstention can be appropriate when the condition lives in a second source, so report those dependency slices separately. Use paired family resampling for comparisons. Static `diagnose` output identifies candidate phrases, repeated contexts and answer openings, correlated file or symbol names, code-length cues, and cross-family clones. These ablation experiments have not been run.
