@@ -34,6 +34,8 @@ The following command is for the future organizer-approved Halo environment, usi
 PYTHONPATH=/path/to/codeguard-ai/src:/path/to/halo python /path/to/codeguard-ai/scripts/verify_halo_collator.py --halo-root /path/to/halo --halo-revision ORGANIZER_APPROVED_SHA --assets /path/to/pinned/text-assets
 ```
 
+For the planned smoke test, verify the full frozen train JSONL and the separate reload requests by checksum. The CPU reference path and conditional runtime commands are in the [Halo smoke-test run card](planning/halo-smoke-run-card.md).
+
 ## Phase 2A commands
 
 Use a fresh working directory. These checks use the existing CPU tooling and pinned text assets.

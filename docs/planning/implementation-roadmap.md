@@ -16,21 +16,22 @@ Phase 2B local dataset work qualified all 162 synthetic records in v0.2.18, with
 | Onboarding and GPU smoke | December 1–2 | Confirm the rules, pins, GPU allocation and durable storage. Complete the short Halo run and artifact reload below. Move to an eligible dense variant if the 26B fit or remaining quota is poor. |
 | Baseline and SFT | December 2–5 | Score the untouched base with fixed prompts and decoding. Train one BF16 attention-LoRA run and compare on development data. Use a single-GPU dense recipe if the fallback was selected and validated. |
 | Selection and verification | December 6–8 | Freeze the best reproducible configuration, run the blind evaluation once per chosen comparison, export, reload and rehearse from a clean environment. Consider an expert-adapter or GRPO run only if a complete SFT candidate and enough verified quota already exist. |
-| Package and submit | Package by December 9, submit by the official cutoff December 10 | Publish the required code and artifacts per track rules. Validate all links, licenses, checksums and the organizer-facing run instructions. Save the submission receipt. |
+| Package and submit | Package by December 9, push before December 10 at 22:59 UTC (December 11 at 03:59 PKT) | Publish the final `ft-gemma` submission in the organizer's public Halo fork workflow. Validate links, licenses, checksums and run instructions. Record the pushed final branch and commit. [Submission workflow](../research/competition-rules.md#public-submission-workflow) |
 
 ## Competition GPU smoke test
 
 **Proposed and unexecuted.** This CodeGuard AI draft adapts White Circle’s published Gemma SFT recipe for a five-step run. Configuration fields were checked against the inspected Halo source. GPU fit, dynamics and reload behavior require a run on the approved image and topology. Run after the organizer confirms the checkpoint, Halo build and topology and the project owner authorizes training. This configuration assumes eight ranks with EP8. [Halo cookbook](https://whitecircle.com/halo/docs/cookbooks/halo-gemma4-moe-cookbook) · [Upstream SFT config](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/examples/sft/gemma4/gemma4-26b-a4b-ultrachat-ep.yaml) · [Pinned SFT settings](https://github.com/whitecircle/halo/blob/9f32a5f707f0580d5fa0ced4182c52706e817c9f/agent-docs/training-methods/sft.md)
 
 1. Record the image digest, source hash and installed package version. Check `nvidia-smi`, GPU topology, CUDA visibility and BF16 support through PyTorch, then check `halo launch --list`, scratch capacity and an NCCL collective across all intended ranks. Validate the selected configuration using the pinned Halo CLI and schema.
-2. Prepare 64 short, static project-owned text conversations under `/data/codeguard/smoke/train.jsonl`. Use a separate fixed set for reload inference. Verify that all train rows fit at length 1,024, that the assistant marker, answer and closing turn token receive labels, and that system, user and padding are masked. Inventory trainable tensors after adapter injection and before the first optimizer step.
+2. Use the 72 frozen v0.2.11 training conversations from the smoke bundle and the three separate label-free reload requests. Verify that all train rows fit at length 1,024, that the assistant marker, answer and closing turn token receive labels, and that system, user and padding are masked. Inventory trainable tensors after adapter injection and before the first optimizer step. [Smoke-test run card](halo-smoke-run-card.md)
 3. From the Halo checkout inside the training container, save the draft below as `/data/codeguard/smoke/sft.yaml`, change the model revision only if the official pin differs, and run `halo launch sft /data/codeguard/smoke/sft.yaml -n 8`. Use a fresh output directory for each attempt. The smoke skips trainer evaluation and writes a checkpoint at step five to exercise artifact creation.
 
 ```yaml
 model_name_or_path: google/gemma-4-26B-A4B-it
 model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
-dataset: /data/codeguard/smoke/train.jsonl
+dataset: /data/codeguard/smoke/train.messages.jsonl
 conversation_field: messages
+test_size: null
 train_on_completions_only: true
 assistant_message_template: "<|turn>model\n"
 pad_token: <pad>
@@ -67,7 +68,7 @@ output_dir: /data/codeguard/smoke/run-01
 
 **Pass criteria.** All ranks reach step five with finite loss and gradients, nonzero target tokens and no out-of-memory or collective error. At least one attention adapter weight changes, and the trainable inventory confirms a frozen router, towers and other base weights. The checkpoint contains the expected adapter and base revision, the tokenizer or its pinned references, and complete training state. A fresh process loads the same base and adapter and decodes fixed fixtures with the expected turn ending. Record schema validity and errors. Passing the smoke test establishes that the pipeline runs in the tested environment. Quality claims require a held-out comparison.
 
-Record the per-rank peak allocated and reserved VRAM, wall time, observed tokens per second, data and checkpoint sizes and artifact reload evidence. On an out-of-memory failure, record the stage and try a shorter allowed context or an eligible layout. Switch to the dense candidate when the 26B run still exceeds the available memory or time. If production uses packing, repeat the startup checks with packing enabled and enough rows to feed all ranks. Use an explicit validation split or set `eval_packing: false` for a training-only packed smoke. Exercise resume on the same topology before a long run.
+Record the per-rank peak allocated and reserved VRAM, wall time, observed tokens per second, data and checkpoint sizes and artifact reload evidence. On an out-of-memory failure, capture the failing stage and peak memory. Use that evidence to propose a shorter context or eligible layout before a separately authorized retry. If production uses packing, repeat the startup checks with packing enabled and enough rows to feed all ranks. Use an explicit validation split or set `eval_packing: false` for a training-only packed smoke. Exercise resume on the same topology before a long run.
 
 ## First full experiment and evaluation
 

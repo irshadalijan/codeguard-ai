@@ -18,7 +18,13 @@ Verified on November 26, 2026 against White Circle’s public competition page, 
 
 [Organizer track list and timeline](https://whitecircle.com/halo/competition#tracks) · [Competition terms §§1–8](https://whitecircle.com/halo/competition/terms)
 
-The event listing gives December 10 at 17:00 UTC as the event end. The public competition page gives a submission date. Confirm the exact submission cutoff in the competition platform. CodeGuard AI’s proposed packaging milestone is December 9. [Official event listing](https://luma.com/ykoj0t48) · [Competition timeline](https://whitecircle.com/halo/competition#timeline)
+The event listing gives December 10 at 17:00 UTC as the event end. The organizer's public `competition` branch instructions give the final code cutoff as **December 10 at 22:59 UTC (December 11 at 03:59 PKT)**. The December 1 update removed the earlier December 8 milestone for the public fork. The fork and GitHub App installation are due before the final cutoff. CodeGuard AI’s packaging milestone is December 9. Confirm any track-specific instructions during onboarding. [Competition branch updates](https://github.com/whitecircle/halo/blob/competition/README.md#changes-since-dec-1) · [Official event listing](https://luma.com/ykoj0t48)
+
+## Public submission workflow
+
+- The public starting point is Halo 1.3.0 on the `competition` branch. The setup workflow creates a private working copy and records its upstream `base_commit`. The final submission goes to a public fork on a branch descended from `competition`. The organizer's GitHub App records pushes from the selected repositories. [Competition setup](https://github.com/whitecircle/halo/blob/competition/README.md#set-up)
+- Use track ID `ft-gemma`, fill the organizer's `competition/submission.yaml` and `competition/SUBMISSION.md`, and set `final_review: true` for the final submission. Link the actual Halo training recipe and command, public Hugging Face training dataset and checkpoint or adapter, evaluation command and data, signed-out write-up on a Hugging Face Space or Lovable, and X post about the entry. Record actual same-base results and their settings. The manifest calls for an evaluation run over three seeds and a one-node rerun without credentials or extra package installation. [Submission instructions](https://github.com/whitecircle/halo/blob/competition/README.md#submit) · [Manifest template](https://github.com/whitecircle/halo/blob/competition/competition/submission.yaml)
+- Confirm how to supply the independent benchmark for judging while protecting its labels from development and respecting the manifest's evaluation data requirement. Keep its private authoring artifacts and the smoke reload requests out of any released training corpus. [Manifest template](https://github.com/whitecircle/halo/blob/competition/competition/submission.yaml) · [Blind benchmark design](../blind-benchmark-design.md)
 
 ## Track details to confirm on acceptance
 
